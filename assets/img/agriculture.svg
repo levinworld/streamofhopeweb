@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe0a8"/><stop offset="1" stop-color="#7fae5f"/>
+    </linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fbf67"/><stop offset="1" stop-color="#4f7f38"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="800" fill="url(#sky)"/>
+  <circle cx="800.0" cy="176.0" r="104.0" fill="#eaffc0" opacity="0.85"/>
+  <path d="M0 496.0 Q 250.0 416.0 500.0 480.0 T 1000 463.99999999999994 L 1000 800 L 0 800 Z" fill="url(#gnd)"/>
+  <path d="M0 576.0 Q 300.0 528.0 600.0 576.0 T 1000 560.0 L 1000 800 L 0 800 Z" fill="#4f7f38" opacity="0.6"/>
+  
+        <g>
+          <ellipse cx="420" cy="736.0" rx="388.8" ry="60.480000000000004" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 258.0 736.0 Q 258.0 195.99999999999997 283.92 217.59999999999997
+                   L 556.0799999999999 217.59999999999997 Q 582.0 195.99999999999997 582.0 736.0 Z" fill="#e0a13a"/>
+          <circle cx="420" cy="66.39999999999998" r="108.0" fill="#83512f"/>
+        </g>
+        <g>
+          <ellipse cx="650" cy="736.0" rx="374.4" ry="58.24000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 494.0 736.0 Q 494.0 215.99999999999994 518.96 236.79999999999993
+                   L 781.04 236.79999999999993 Q 806.0 215.99999999999994 806.0 736.0 Z" fill="#c0563a"/>
+          <circle cx="650" cy="91.19999999999993" r="104.0" fill="#7a4a2b"/>
+        </g>
+  <g opacity="0.55">
+    <rect x="410.0" y="770" width="180" height="20" rx="10" fill="rgba(255,255,255,0.75)"/>
+    <text x="500.0" y="784" font-family="system-ui,sans-serif" font-size="11" font-weight="700"
+      fill="#33507a" text-anchor="middle">REPLACE · agriculture & climate</text>
+  </g>
+</svg>

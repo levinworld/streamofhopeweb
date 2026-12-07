@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0dcc2"/><stop offset="1" stop-color="#d9b48c"/>
+    </linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#7a5730"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1280.0" cy="198.0" r="117.0" fill="#ffe0a0" opacity="0.85"/>
+  <path d="M0 558.0 Q 400.0 468.0 800.0 540.0 T 1600 522.0 L 1600 900 L 0 900 Z" fill="url(#gnd)"/>
+  <path d="M0 648.0 Q 480.0 594.0 960.0 648.0 T 1600 630.0 L 1600 900 L 0 900 Z" fill="#7a5730" opacity="0.6"/>
+  
+        <g>
+          <ellipse cx="400" cy="828.0" rx="388.8" ry="60.480000000000004" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 238.0 828.0 Q 238.0 288.0 263.92 309.59999999999997
+                   L 536.0799999999999 309.59999999999997 Q 562.0 288.0 562.0 828.0 Z" fill="#3f5b8a"/>
+          <circle cx="400" cy="158.39999999999998" r="108.0" fill="#5e3720"/>
+        </g>
+        <g>
+          <ellipse cx="620" cy="828.0" rx="437.40000000000003" ry="68.04000000000002" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 437.75 828.0 Q 437.75 220.49999999999994 466.90999999999997 244.79999999999995
+                   L 773.09 244.79999999999995 Q 802.25 220.49999999999994 802.25 828.0 Z" fill="#c0563a"/>
+          <circle cx="620" cy="74.69999999999993" r="121.50000000000001" fill="#7a4a2b"/>
+        </g>
+        <g>
+          <ellipse cx="860" cy="828.0" rx="421.2" ry="65.52000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 684.5 828.0 Q 684.5 243.00000000000003 712.58 266.4
+                   L 1007.42 266.4 Q 1035.5 243.00000000000003 1035.5 828.0 Z" fill="#e0a13a"/>
+          <circle cx="860" cy="102.60000000000002" r="117.0" fill="#83512f"/>
+        </g>
+        <g>
+          <ellipse cx="1080" cy="828.0" rx="405.0" ry="63.00000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 911.25 828.0 Q 911.25 265.5 938.25 288.0
+                   L 1221.75 288.0 Q 1248.75 265.5 1248.75 828.0 Z" fill="#2f6f6b"/>
+          <circle cx="1080" cy="130.5" r="112.5" fill="#6b3f26"/>
+        </g>
+        <g>
+          <ellipse cx="1300" cy="828.0" rx="388.8" ry="60.480000000000004" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 1138.0 828.0 Q 1138.0 288.0 1163.92 309.59999999999997
+                   L 1436.08 309.59999999999997 Q 1462.0 288.0 1462.0 828.0 Z" fill="#c0563a"/>
+          <circle cx="1300" cy="158.39999999999998" r="108.0" fill="#7a4a2b"/>
+        </g>
+  <g opacity="0.55">
+    <rect x="710.0" y="870" width="180" height="20" rx="10" fill="rgba(255,255,255,0.75)"/>
+    <text x="800.0" y="884" font-family="system-ui,sans-serif" font-size="11" font-weight="700"
+      fill="#33507a" text-anchor="middle">REPLACE · community outreach</text>
+  </g>
+</svg>

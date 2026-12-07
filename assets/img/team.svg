@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0dcc2"/><stop offset="1" stop-color="#d9b48c"/>
+    </linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#7a5730"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="800" fill="url(#sky)"/>
+  <circle cx="800.0" cy="176.0" r="104.0" fill="#ffe0a0" opacity="0.85"/>
+  <path d="M0 496.0 Q 250.0 416.0 500.0 480.0 T 1000 463.99999999999994 L 1000 800 L 0 800 Z" fill="url(#gnd)"/>
+  <path d="M0 576.0 Q 300.0 528.0 600.0 576.0 T 1000 560.0 L 1000 800 L 0 800 Z" fill="#7a5730" opacity="0.6"/>
+  
+        <g>
+          <ellipse cx="320" cy="736.0" rx="360.0" ry="56.00000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 170.0 736.0 Q 170.0 236.0 194.0 256.0
+                   L 446.0 256.0 Q 470.0 236.0 470.0 736.0 Z" fill="#3f5b8a"/>
+          <circle cx="320" cy="116.0" r="100.0" fill="#5e3720"/>
+        </g>
+        <g>
+          <ellipse cx="500" cy="736.0" rx="388.8" ry="60.480000000000004" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 338.0 736.0 Q 338.0 195.99999999999997 363.92 217.59999999999997
+                   L 636.0799999999999 217.59999999999997 Q 662.0 195.99999999999997 662.0 736.0 Z" fill="#c0563a"/>
+          <circle cx="500" cy="66.39999999999998" r="108.0" fill="#7a4a2b"/>
+        </g>
+        <g>
+          <ellipse cx="680" cy="736.0" rx="374.4" ry="58.24000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 524.0 736.0 Q 524.0 215.99999999999994 548.96 236.79999999999993
+                   L 811.04 236.79999999999993 Q 836.0 215.99999999999994 836.0 736.0 Z" fill="#e0a13a"/>
+          <circle cx="680" cy="91.19999999999993" r="104.0" fill="#83512f"/>
+        </g>
+  <g opacity="0.55">
+    <rect x="410.0" y="770" width="180" height="20" rx="10" fill="rgba(255,255,255,0.75)"/>
+    <text x="500.0" y="784" font-family="system-ui,sans-serif" font-size="11" font-weight="700"
+      fill="#33507a" text-anchor="middle">REPLACE · our team / founder</text>
+  </g>
+</svg>

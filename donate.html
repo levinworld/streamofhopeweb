@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donate — Stream of Hope Outreach Ministries</title>
+<meta name="description" content="Give via MTN MoMo, Airtel Money, or bank transfer. Support vulnerable children and families in Uganda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><span class="mark"><span>SH</span></span><span>Stream of Hope<small>Outreach Ministries</small></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="about.html" >About</a></li>
+      <li><a href="programs.html" >Programs</a></li>
+      <li><a href="sponsor.html" >Sponsor</a></li>
+      <li><a href="sacco.html" >SACCO</a></li>
+      <li><a href="stories.html" >Stories</a></li>
+      <li><a href="contact.html" >Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="sponsor.html" class="btn btn-ghost">Sponsor</a>
+      <a href="donate.html" class="btn btn-primary">Donate</a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="ph-photo" style="background-image:url('assets/img/hero-children.svg')"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Donate</div>
+    <span class="eyebrow">Support us</span>
+    <h1>Give the gift of hope</h1>
+    <p>Every child deserves to live with dignity, access education, and grow up healthy and full of hope. Your gift makes it possible — and every contribution is carefully accounted for.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start;gap:48px">
+    <div class="reveal">
+      <span class="eyebrow">Ways to give right now</span>
+      <h2>Choose the method that suits you</h2>
+      <p class="lede">You can give today using mobile money or a bank transfer. A card &amp; mobile-money checkout is coming soon.</p>
+
+      <div class="pay-grid">
+        <div class="pay momo"><div class="pi">MoMo</div><b>MTN Mobile Money</b><span class="detail" data-soh="momo">MTN MoMo: 07XX XXX XXX</span></div>
+        <div class="pay airtel"><div class="pi">Airtel</div><b>Airtel Money</b><span class="detail" data-soh="airtel">Airtel Money: 07XX XXX XXX</span></div>
+        <div class="pay bank"><div class="pi">Bank</div><b>Bank Transfer (DFCU)</b><span class="detail">USD A/C 02410011842477<br>Swift: DFCUUGKA</span></div>
+        <div class="pay gateway"><span class="soon">COMING SOON</span><div class="pi">Card</div><b>Card &amp; Online Checkout</b><span class="detail">Secure Visa / Mastercard &amp; mobile money via our payment gateway.</span></div>
+      </div>
+
+      <div class="note-box">
+        <strong>International &amp; diaspora donors:</strong> the DFCU USD account receives transfers from abroad. Prefer to arrange another way? Message us on WhatsApp or email and we'll help.
+        <div style="margin-top:.7rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="wa-link" data-soh-wa target="_blank">WhatsApp us</a>
+          <a class="btn btn-ghost" data-soh-mail>Email us</a>
+        </div>
+      </div>
+
+      <div class="note-box warm">
+        <strong>For the organization:</strong> update your real MoMo/Airtel numbers, WhatsApp, and email in one place — the <code>SOH</code> settings block at the top of <code>assets/app.js</code>. When your Flutterwave/Pesapal account (registered via the SACCO) is approved, connect it at the marked hook in the same file to switch on the "Card &amp; Online Checkout" method.
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="freq-toggle"><button class="active">One-time</button><button>Monthly</button></div>
+      <h3 style="margin:.4rem 0 0;color:var(--blue)">Make a pledge</h3>
+      <div class="amounts">
+        <div class="amt" data-val="25">$25</div>
+        <div class="amt active" data-val="50">$50</div>
+        <div class="amt" data-val="100">$100</div>
+        <div class="amt" data-val="250">$250</div>
+      </div>
+      <div class="field"><label for="customAmount">Or enter your own amount (USD or UGX)</label><input type="number" id="customAmount" value="50" min="1"></div>
+      <div class="field"><label for="dname">Your name</label><input type="text" id="dname" placeholder="Full name"></div>
+      <div class="field"><label for="ddesig">Direct my gift to</label>
+        <select id="ddesig">
+          <option>Where needed most</option>
+          <option>Sponsor a Child (Education)</option>
+          <option>Healthcare &amp; Medical Camps</option>
+          <option>Agriculture &amp; Climate</option>
+          <option>Ufundi Skills Program</option>
+          <option>Family &amp; Women Empowerment</option>
+          <option>Stream of Hope SACCO</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="donateProceed" style="width:100%;justify-content:center">Continue to give</button>
+      <div class="form-msg" id="donateMsg"></div>
+      <p class="form-note">Your pledge is prepared and sent to us via WhatsApp or email; we confirm and share payment details. Secure online checkout is coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band-warm">
+  <div class="container"><div class="cta-panel reveal">
+    <h2>Want to support something specific?</h2>
+    <p>Sponsor a named child, a farming household, a medical camp, or a woman's business — and follow the impact of your gift.</p>
+    <div class="cta-actions"><a href="sponsor.html" class="btn btn-primary">Browse sponsorship areas</a></div>
+  </div></div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="brand"><span class="mark"><span>SH</span></span><span>Stream of Hope<small>Outreach Ministries</small></span></a>
+        <p>A registered Ugandan non-profit rescuing and empowering vulnerable children, families, and women in the Busoga region.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/streamofhopeug/" aria-label="Facebook">f</a>
+          <a href="https://x.com/streamofhopeug" aria-label="X">x</a>
+          <a data-soh-mail aria-label="Email">@</a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><a href="about.html">About us</a><a href="programs.html">Programs</a><a href="sacco.html">Stream of Hope SACCO</a><a href="stories.html">Stories</a><a href="gallery.html">Gallery</a></div>
+      <div><h4>Get involved</h4><a href="sponsor.html">Sponsor an area</a><a href="donate.html">Donate</a><a href="contact.html">Volunteer</a><a href="contact.html">Partner</a></div>
+      <div><h4>Registration</h4><a style="cursor:default">NGO Reg. No. INDR162455690NB</a><a style="cursor:default">Permit: MIA/NB/2023/06/5690</a><a style="cursor:default">Fr. Kabogho Road, Kamuli</a><a style="cursor:default">Busoga Region, Uganda</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year">2026</span> Stream of Hope Outreach Ministries. All rights reserved.</span>
+      <span>Limited by guarantee &middot; Non-profit company</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

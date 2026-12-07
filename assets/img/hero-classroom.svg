@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9c8ee"/><stop offset="1" stop-color="#7fa5d6"/>
+    </linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fae5f"/><stop offset="1" stop-color="#4d7a3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1280.0" cy="198.0" r="117.0" fill="#fff0c0" opacity="0.85"/>
+  <path d="M0 558.0 Q 400.0 468.0 800.0 540.0 T 1600 522.0 L 1600 900 L 0 900 Z" fill="url(#gnd)"/>
+  <path d="M0 648.0 Q 480.0 594.0 960.0 648.0 T 1600 630.0 L 1600 900 L 0 900 Z" fill="#4d7a3a" opacity="0.6"/>
+  
+        <g>
+          <ellipse cx="560" cy="828.0" rx="421.2" ry="65.52000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 384.5 828.0 Q 384.5 243.00000000000003 412.58000000000004 266.4
+                   L 707.42 266.4 Q 735.5 243.00000000000003 735.5 828.0 Z" fill="#e0a13a"/>
+          <circle cx="560" cy="102.60000000000002" r="117.0" fill="#83512f"/>
+        </g>
+        <g>
+          <ellipse cx="820" cy="828.0" rx="453.5999999999999" ry="70.56" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 631.0 828.0 Q 631.0 198.00000000000006 661.24 223.20000000000005
+                   L 978.76 223.20000000000005 Q 1009.0 198.00000000000006 1009.0 828.0 Z" fill="#c0563a"/>
+          <circle cx="820" cy="46.80000000000007" r="125.99999999999999" fill="#7a4a2b"/>
+        </g>
+        <g>
+          <ellipse cx="1080" cy="828.0" rx="421.2" ry="65.52000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 904.5 828.0 Q 904.5 243.00000000000003 932.58 266.4
+                   L 1227.42 266.4 Q 1255.5 243.00000000000003 1255.5 828.0 Z" fill="#2f6f6b"/>
+          <circle cx="1080" cy="102.60000000000002" r="117.0" fill="#6b3f26"/>
+        </g>
+  <g opacity="0.55">
+    <rect x="710.0" y="870" width="180" height="20" rx="10" fill="rgba(255,255,255,0.75)"/>
+    <text x="800.0" y="884" font-family="system-ui,sans-serif" font-size="11" font-weight="700"
+      fill="#33507a" text-anchor="middle">REPLACE · classroom / education</text>
+  </g>
+</svg>

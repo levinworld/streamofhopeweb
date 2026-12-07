@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9c8ee"/><stop offset="1" stop-color="#7fa5d6"/>
+    </linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#7a5730"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="960.0" cy="176.0" r="104.0" fill="#fff0c0" opacity="0.85"/>
+  <path d="M0 496.0 Q 300.0 416.0 600.0 480.0 T 1200 463.99999999999994 L 1200 800 L 0 800 Z" fill="url(#gnd)"/>
+  <path d="M0 576.0 Q 360.0 528.0 720.0 576.0 T 1200 560.0 L 1200 800 L 0 800 Z" fill="#7a5730" opacity="0.6"/>
+  
+        <g>
+          <ellipse cx="380" cy="736.0" rx="345.59999999999997" ry="53.760000000000005" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 236.0 736.0 Q 236.0 255.99999999999994 259.04 275.19999999999993
+                   L 500.96 275.19999999999993 Q 524.0 255.99999999999994 524.0 736.0 Z" fill="#3f5b8a"/>
+          <circle cx="380" cy="140.79999999999995" r="96.0" fill="#5e3720"/>
+        </g>
+        <g>
+          <ellipse cx="560" cy="736.0" rx="388.8" ry="60.480000000000004" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 398.0 736.0 Q 398.0 195.99999999999997 423.92 217.59999999999997
+                   L 696.0799999999999 217.59999999999997 Q 722.0 195.99999999999997 722.0 736.0 Z" fill="#e0a13a"/>
+          <circle cx="560" cy="66.39999999999998" r="108.0" fill="#83512f"/>
+        </g>
+        <g>
+          <ellipse cx="740" cy="736.0" rx="374.4" ry="58.24000000000001" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 584.0 736.0 Q 584.0 215.99999999999994 608.96 236.79999999999993
+                   L 871.04 236.79999999999993 Q 896.0 215.99999999999994 896.0 736.0 Z" fill="#c0563a"/>
+          <circle cx="740" cy="91.19999999999993" r="104.0" fill="#7a4a2b"/>
+        </g>
+        <g>
+          <ellipse cx="900" cy="736.0" rx="345.59999999999997" ry="53.760000000000005" fill="rgba(0,0,0,0.12)"/>
+          <path d="M 756.0 736.0 Q 756.0 255.99999999999994 779.04 275.19999999999993
+                   L 1020.96 275.19999999999993 Q 1044.0 255.99999999999994 1044.0 736.0 Z" fill="#2f6f6b"/>
+          <circle cx="900" cy="140.79999999999995" r="96.0" fill="#6b3f26"/>
+        </g>
+  <g opacity="0.55">
+    <rect x="510.0" y="770" width="180" height="20" rx="10" fill="rgba(255,255,255,0.75)"/>
+    <text x="600.0" y="784" font-family="system-ui,sans-serif" font-size="11" font-weight="700"
+      fill="#33507a" text-anchor="middle">REPLACE · Stream of Hope SACCO</text>
+  </g>
+</svg>
