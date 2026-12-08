@@ -4,16 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stream of Hope Outreach Ministries — Transforming Lives with Hope</title>
-<meta name="description" content="A registered Ugandan non-profit transforming the lives of vulnerable children, families, and women in the Busoga region through education, healthcare, agriculture, skilling, and a community SACCO.">
+<meta name="description" content="A registered Ugandan non-profit transforming vulnerable children, families, and women in the Busoga region through education, healthcare, skilling, agriculture, and a community SACCO.">
+<meta property="og:title" content="Stream of Hope Outreach Ministries — Transforming Lives with Hope">
+<meta property="og:description" content="A registered Ugandan non-profit transforming vulnerable children, families, and women in the Busoga region through education, healthcare, skilling, agriculture, and a community SACCO.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 </head>
 <body>
 <header class="site-header">
+  <div class="topbar">
+    <div class="container">
+      <span>NGO Reg. INDR162455690NB &middot; Kamuli, Busoga — Uganda</span>
+      <span class="t-links">
+        <a data-soh-mail>info@streamofhopeministries.org</a>
+        <a href="https://www.facebook.com/streamofhopeug/" target="_blank" rel="noopener">Facebook</a>
+      </span>
+    </div>
+  </div>
   <div class="container nav">
-    <a href="index.html" class="brand"><span class="mark"><span>SH</span></span><span>Stream of Hope<small>Outreach Ministries</small></span></a>
+    <a href="index.html" class="brand" aria-label="Stream of Hope home"><img src="assets/img/logo-lockup.svg" alt="Stream of Hope Outreach Ministries"></a>
     <ul class="nav-links">
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="about.html" >About</a></li>
@@ -24,25 +40,25 @@
       <li><a href="contact.html" >Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="sponsor.html" class="btn btn-ghost">Sponsor</a>
-      <a href="donate.html" class="btn btn-primary">Donate</a>
+      <a href="sponsor.html" class="btn btn-outline">Sponsor</a>
+      <a href="donate.html" class="btn btn-ochre">Donate</a>
       <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 <section class="hero">
-  <div class="hero-photo">
-    <div class="slide active" style="background-image:url('assets/img/hero-children.svg')"></div>
-    <div class="slide" style="background-image:url('assets/img/hero-community.svg')"></div>
-    <div class="slide" style="background-image:url('assets/img/hero-classroom.svg')"></div>
+  <div class="hero-media">
+    <div class="slide active" style="background-image:url('assets/img/photos/ufundi-graduate.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/img/photos/gen-child-smile-3.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/img/photos/ufundi-session.jpg')"></div>
   </div>
   <div class="container hero-inner">
-    <span class="eyebrow">Let's Connect · Busoga, Uganda</span>
-    <h1>Over 5 Years of Transforming Lives with Hope</h1>
-    <p>For more than five years, Stream of Hope Outreach Ministries has been a beacon of support for vulnerable and orphaned children, struggling families, and women in need — creating lasting change through education, health care, skilling, and spiritual nurturing.</p>
+    <span class="eyebrow">Dedicated to serve</span>
+    <h1>Transforming lives with hope in Busoga</h1>
+    <p>For more than five years, Stream of Hope Outreach Ministries has been a beacon of support for vulnerable and orphaned children, struggling families, and women in need — through education, health care, skilling, agriculture, and a community SACCO.</p>
     <div class="hero-actions">
-      <a href="donate.html" class="btn btn-primary">Donate now</a>
-      <a href="sponsor.html" class="btn btn-white">Sponsor an area</a>
+      <a href="donate.html" class="btn btn-ochre btn-lg">Donate now</a>
+      <a href="sponsor.html" class="btn btn-outline-white btn-lg">Sponsor an area</a>
     </div>
   </div>
   <div class="slider-dots">
@@ -52,31 +68,34 @@
   </div>
 </section>
 
-<section class="section tight band-blue">
+<section class="section sm band-bluedd">
   <div class="container">
-    <div class="stats-grid">
-      <div class="stat reveal"><div class="num" data-count="5" data-suffix="+">0</div><div class="lbl">Years transforming lives</div></div>
-      <div class="stat reveal"><div class="num" data-count="500" data-suffix="+">0</div><div class="lbl">Children &amp; families reached</div></div>
-      <div class="stat reveal"><div class="num" data-count="5">0</div><div class="lbl">Areas of service</div></div>
-      <div class="stat reveal"><div class="num" data-count="1">0</div><div class="lbl">Community SACCO</div></div>
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="5" data-suffix="+">0</div><div class="lbl">Years serving communities</div></div>
+      <div class="stat reveal d1"><div class="num" data-count="500" data-suffix="+">0</div><div class="lbl">Children &amp; families reached</div></div>
+      <div class="stat reveal d2"><div class="num" data-count="6">0</div><div class="lbl">Areas of service</div></div>
+      <div class="stat reveal d3"><div class="num" data-count="1">0</div><div class="lbl">Community SACCO</div></div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container split">
-    <div class="photo tall reveal"><img src="assets/img/outreach.svg" alt="Stream of Hope outreach"></div>
-    <div class="split-text reveal">
-      <span class="eyebrow">Who we are</span>
+    <div class="photo-stack reveal">
+      <div class="photo wide"><img src="assets/img/photos/gen-mother-child-1.jpg" alt="A mother and child supported by Stream of Hope"></div>
+      <div class="p2"><img src="assets/img/photos/gen-lab-1.jpg" alt="Computer lab"></div>
+    </div>
+    <div class="split-text reveal d1">
+      <span class="kicker">Who we are</span>
       <h2>Compassionate outreach, lasting change</h2>
       <p class="lede">We are a legally registered, non-political, non-profit organization dedicated to transforming the lives of vulnerable and orphaned children — together with struggling families and women in need — in the Busoga region of Uganda.</p>
       <p>Our work goes beyond meeting immediate needs. We empower communities to build resilience, restore dignity, and create opportunities for a brighter future. Every child cared for, every woman skilled, and every youth mentored is a step closer to a transformed generation.</p>
-      <a href="about.html" class="btn btn-ghost">Our story</a>
+      <a href="about.html" class="btn btn-outline">Our story</a>
     </div>
   </div>
 </section>
 
-<section class="section band-warm">
+<section class="section band-soft">
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow">What we do</span>
@@ -85,34 +104,44 @@
     </div>
     <div class="cards">
       <article class="card reveal">
-        <div class="card-media"><img src="assets/img/story-henry.svg" alt="Education"><span class="tag">Education</span></div>
-        <div class="card-body"><h3>Education Support</h3><p>Scholastic materials, uniforms, fees, and mentorship — because education is not a privilege, it's a lifeline.</p><a href="programs.html" class="card-link">Learn more →</a></div>
+        <div class="card-media"><img src="assets/img/photos/gen-child-smile-2.jpg" alt="Education support"><span class="tag">Education</span></div>
+        <div class="card-body"><h3>Education Support</h3><p>Scholastic materials, uniforms, fees, and mentorship — because education is a lifeline, not a privilege.</p><a href="programs.html" class="card-link">Learn more →</a></div>
       </article>
-      <article class="card reveal">
-        <div class="card-media"><img src="assets/img/story-kisozi.svg" alt="Healthcare"><span class="tag">Healthcare</span></div>
+      <article class="card reveal d1">
+        <div class="card-media"><img src="assets/img/photos/gen-mother-child-2.jpg" alt="Healthcare"><span class="tag">Healthcare</span></div>
         <div class="card-body"><h3>Healthcare &amp; Medical Camps</h3><p>Community medical camps and follow-up care that keep children and families safe and well.</p><a href="programs.html" class="card-link">Learn more →</a></div>
       </article>
-      <article class="card reveal">
-        <div class="card-media"><img src="assets/img/agriculture.svg" alt="Agriculture"><span class="tag">Agriculture &amp; Climate</span></div>
-        <div class="card-body"><h3>Agriculture &amp; Climate</h3><p>Helping households grow food, build climate resilience, and secure sustainable livelihoods.</p><a href="programs.html" class="card-link">Learn more →</a></div>
+      <article class="card reveal d2">
+        <div class="card-media"><img src="assets/img/photos/ufundi-session.jpg" alt="Ufundi skills program"><span class="tag">Skills</span></div>
+        <div class="card-body"><h3>Ufundi Skills Program</h3><p>Out-of-school youth gain employable, income-earning skills — weaving, craft, and enterprise.</p><a href="programs.html" class="card-link">Learn more →</a></div>
       </article>
       <article class="card reveal">
-        <div class="card-media"><img src="assets/img/sacco.svg" alt="SACCO"><span class="tag">Empowerment</span></div>
+        <div class="card-media"><img src="assets/img/photos/ufundi-mats.jpg" alt="Stream of Hope SACCO"><span class="tag">Empowerment</span></div>
         <div class="card-body"><h3>Stream of Hope SACCO</h3><p>Our well-performing community savings cooperative — bettering vulnerable homesteads, with our beneficiaries as priority members.</p><a href="sacco.html" class="card-link">Explore the SACCO →</a></div>
+      </article>
+      <article class="card reveal d1">
+        <div class="card-media"><img src="assets/img/photos/gen-family-1.jpg" alt="Family and women empowerment"><span class="tag">Family &amp; Women</span></div>
+        <div class="card-body"><h3>Family &amp; Women Empowerment</h3><p>Startup grants, financial-literacy training, and essentials help mothers provide with dignity.</p><a href="programs.html" class="card-link">Learn more →</a></div>
+      </article>
+      <article class="card reveal d2">
+        <div class="card-media"><img src="assets/img/photos/gen-boy-smile.jpg" alt="Agriculture and climate"><span class="tag">Agriculture &amp; Climate</span></div>
+        <div class="card-body"><h3>Agriculture &amp; Climate</h3><p>Helping households grow food, build climate resilience, and secure sustainable livelihoods.</p><a href="programs.html" class="card-link">Learn more →</a></div>
       </article>
     </div>
   </div>
 </section>
 
+<!-- ROLLING MAP -->
 <section class="section">
-  <div class="container split reverse">
-    <div class="photo tall reveal"><img src="assets/img/sacco.svg" alt="Stream of Hope SACCO"></div>
-    <div class="split-text reveal">
-      <span class="eyebrow">Community empowerment</span>
-      <h2>Stream of Hope SACCO</h2>
-      <p class="lede">A currently well-performing community savings and credit cooperative built for lasting empowerment.</p>
-      <p>Funding towards the SACCO betters vulnerable homesteads in several ways — seed capital for small businesses, savings that cushion families in hard times, and affordable credit that keeps children in school and food on the table. Our organization's beneficiaries are the priority members.</p>
-      <a href="sacco.html" class="btn btn-primary">Support the SACCO</a>
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Where we serve</span>
+      <h2>Rooted in Kamuli, Busoga</h2>
+      <p class="lede">Our outreach reaches children and families across the Busoga region of Eastern Uganda.</p>
+    </div>
+    <div class="map-wrap reveal">
+      <div id="soh-map"></div>
+      <div class="map-caption"><b>Stream of Hope Outreach Ministries</b>Fr. Kabogho Road, Kamuli — Busoga Region, Uganda</div>
     </div>
   </div>
 </section>
@@ -122,25 +151,25 @@
     <div class="section-head center reveal"><span class="eyebrow">Lives changed</span><h2>Stories of hope</h2></div>
     <div class="quote-grid">
       <div class="quote reveal">
-        <p>Before Stream of Hope stepped in, we were preparing for Henry to leave school. Now, he has hope and dreams of becoming a doctor. We are forever grateful for this support.</p>
-        <div class="who"><span class="av"><img src="assets/img/child-1.svg" alt=""></span><div><b>Muloki's Guardian</b><span>Education Support · Kagumba</span></div></div>
+        <p>Before Stream of Hope stepped in, we were preparing for Henry to leave school. Now, he has hope and dreams of becoming a doctor. We are forever grateful.</p>
+        <div class="who"><span class="av"><img src="assets/img/photos/gen-child-smile-1.jpg" alt=""></span><div><b>Muloki's Guardian</b><span>Education Support · Kagumba</span></div></div>
       </div>
-      <div class="quote reveal">
-        <p>I had lost hope, but today I can provide for my children with dignity. The business training helped me start small but dream big. I am so thankful to Stream of Hope for believing in us.</p>
-        <div class="who"><span class="av"><img src="assets/img/child-2.svg" alt=""></span><div><b>The Namutebi Family</b><span>Family Empowerment · Namasagali</span></div></div>
+      <div class="quote reveal d1">
+        <p>I had lost hope, but today I can provide for my children with dignity. The business training helped me start small but dream big.</p>
+        <div class="who"><span class="av"><img src="assets/img/photos/gen-mother-child-2.jpg" alt=""></span><div><b>The Namutebi Family</b><span>Family Empowerment · Namasagali</span></div></div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:40px" class="reveal"><a href="stories.html" class="btn btn-ghost">Read more stories</a></div>
+    <div style="text-align:center;margin-top:38px" class="reveal"><a href="stories.html" class="btn btn-outline">Read more stories</a></div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="cta-panel reveal">
+    <div class="cta reveal">
       <span class="eyebrow">Partner with us</span>
       <h2>Your gift extends the lifeline</h2>
       <p>Every contribution is carefully managed and accounted for, ensuring it directly impacts the children and families we serve. Give once, give monthly, or sponsor a specific area of our work.</p>
-      <div class="cta-actions"><a href="donate.html" class="btn btn-primary">Donate now</a><a href="sponsor.html" class="btn btn-ghost-white">Choose an area to sponsor</a></div>
+      <div class="cta-actions"><a href="donate.html" class="btn btn-ochre btn-lg">Donate now</a><a href="sponsor.html" class="btn btn-outline-white btn-lg">Choose an area to sponsor</a></div>
     </div>
   </div>
 </section>
@@ -148,17 +177,17 @@
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a href="index.html" class="brand"><span class="mark"><span>SH</span></span><span>Stream of Hope<small>Outreach Ministries</small></span></a>
+        <img src="assets/img/logo-lockup-white.svg" alt="Stream of Hope Outreach Ministries">
         <p>A registered Ugandan non-profit rescuing and empowering vulnerable children, families, and women in the Busoga region.</p>
         <div class="socials">
-          <a href="https://www.facebook.com/streamofhopeug/" aria-label="Facebook">f</a>
-          <a href="https://x.com/streamofhopeug" aria-label="X">x</a>
+          <a href="https://www.facebook.com/streamofhopeug/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://x.com/streamofhopeug" target="_blank" rel="noopener" aria-label="X">x</a>
           <a data-soh-mail aria-label="Email">@</a>
         </div>
       </div>
       <div><h4>Explore</h4><a href="about.html">About us</a><a href="programs.html">Programs</a><a href="sacco.html">Stream of Hope SACCO</a><a href="stories.html">Stories</a><a href="gallery.html">Gallery</a></div>
       <div><h4>Get involved</h4><a href="sponsor.html">Sponsor an area</a><a href="donate.html">Donate</a><a href="contact.html">Volunteer</a><a href="contact.html">Partner</a></div>
-      <div><h4>Registration</h4><a style="cursor:default">NGO Reg. No. INDR162455690NB</a><a style="cursor:default">Permit: MIA/NB/2023/06/5690</a><a style="cursor:default">Fr. Kabogho Road, Kamuli</a><a style="cursor:default">Busoga Region, Uganda</a></div>
+      <div><h4>Registration</h4><a style="cursor:default">NGO Reg. INDR162455690NB</a><a style="cursor:default">Permit MIA/NB/2023/06/5690</a><a style="cursor:default">Fr. Kabogho Road, Kamuli</a><a style="cursor:default">Busoga Region, Uganda</a></div>
     </div>
     <div class="foot-bottom">
       <span>&copy; <span id="year">2026</span> Stream of Hope Outreach Ministries. All rights reserved.</span>
@@ -166,6 +195,7 @@
     </div>
   </div>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

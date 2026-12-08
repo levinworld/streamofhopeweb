@@ -4,16 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About — Stream of Hope Outreach Ministries</title>
-<meta name="description" content="Our story, mission, leadership and milestones — a registered Ugandan non-profit serving vulnerable children and families in Busoga.">
+<meta name="description" content="Our story, mission, leadership, and milestones — a registered Ugandan non-profit serving vulnerable children and families in Busoga.">
+<meta property="og:title" content="About — Stream of Hope Outreach Ministries">
+<meta property="og:description" content="Our story, mission, leadership, and milestones — a registered Ugandan non-profit serving vulnerable children and families in Busoga.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 </head>
 <body>
 <header class="site-header">
+  <div class="topbar">
+    <div class="container">
+      <span>NGO Reg. INDR162455690NB &middot; Kamuli, Busoga — Uganda</span>
+      <span class="t-links">
+        <a data-soh-mail>info@streamofhopeministries.org</a>
+        <a href="https://www.facebook.com/streamofhopeug/" target="_blank" rel="noopener">Facebook</a>
+      </span>
+    </div>
+  </div>
   <div class="container nav">
-    <a href="index.html" class="brand"><span class="mark"><span>SH</span></span><span>Stream of Hope<small>Outreach Ministries</small></span></a>
+    <a href="index.html" class="brand" aria-label="Stream of Hope home"><img src="assets/img/logo-lockup.svg" alt="Stream of Hope Outreach Ministries"></a>
     <ul class="nav-links">
       <li><a href="index.html" >Home</a></li>
       <li><a href="about.html" class="active">About</a></li>
@@ -24,18 +40,18 @@
       <li><a href="contact.html" >Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="sponsor.html" class="btn btn-ghost">Sponsor</a>
-      <a href="donate.html" class="btn btn-primary">Donate</a>
+      <a href="sponsor.html" class="btn btn-outline">Sponsor</a>
+      <a href="donate.html" class="btn btn-ochre">Donate</a>
       <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 <section class="page-hero">
-  <div class="ph-photo" style="background-image:url('assets/img/hero-children.svg')"></div>
+  <div class="ph-media" style="background-image:url('assets/img/photos/gen-lab-2.jpg')"></div>
   <div class="container">
     <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
     <span class="eyebrow">Who we are</span>
-    <h1>Rooted in compassion,<br>growing in hope</h1>
+    <h1>Rooted in compassion, growing in hope</h1>
     <p>From humble beginnings to an established nonprofit, Stream of Hope Outreach Ministries has grown through passion, resilience, and community support.</p>
   </div>
 </section>
@@ -43,61 +59,112 @@
 <section class="section">
   <div class="container split">
     <div class="split-text reveal">
-      <span class="eyebrow">Our story</span>
+      <span class="kicker">Our story</span>
       <h2>A stream that reaches every child</h2>
       <p class="lede">We are a legally registered non-profit organization dedicated to transforming the lives of vulnerable and orphaned children, together with struggling and marginalized families and women, in the Busoga region of Uganda.</p>
       <p>Founded in 2021 and formally registered as an NGO in 2023, our mission is to break the cycle of poverty by providing access to education, healthcare, livelihood skills, agriculture and climate resilience, and holistic community support. We believe in the transformative power of compassion, education, and sustainable development.</p>
-      <p>The organization is limited by guarantee — a non-profit company governed by seven Board of Directors — led by <strong>Bashabe Gorette Precious</strong> (Executive Director &amp; Founder) and <strong>Mayemba Janet Judith</strong> (Head of Programs).</p>
+      <p>The organization is limited by guarantee — a non-profit company governed by a Board of Directors — led by <strong>Bashabe Gorette Precious</strong> (Founder &amp; Board Chairperson).</p>
     </div>
-    <div class="photo tall reveal"><img src="assets/img/team.svg" alt="Stream of Hope team"></div>
+    <div class="photo tall reveal d1"><img src="assets/img/photos/ufundi-training-1.jpg" alt="Stream of Hope skills training"></div>
   </div>
 </section>
 
-<section class="section band-warm">
+<section class="section band-soft">
   <div class="container">
     <div class="section-head center reveal"><span class="eyebrow">What guides us</span><h2>Mission &amp; values</h2></div>
     <div class="values">
       <div class="value reveal"><div class="ic">🎯</div><h3>Our mission</h3><p>To break the cycle of poverty by giving vulnerable children and families access to education, healthcare, livelihoods, and holistic support.</p></div>
-      <div class="value reveal"><div class="ic">🌅</div><h3>Our vision</h3><p>A Busoga where every child grows up healthy, educated, and full of hope — and every family can provide with dignity.</p></div>
-      <div class="value reveal"><div class="ic">🤝</div><h3>Our promise</h3><p>Every contribution is carefully managed and accounted for, ensuring it directly impacts the people we serve.</p></div>
+      <div class="value reveal d1"><div class="ic">🌅</div><h3>Our vision</h3><p>A Busoga where every child grows up healthy, educated, and full of hope — and every family can provide with dignity.</p></div>
+      <div class="value reveal d2"><div class="ic">🤝</div><h3>Our promise</h3><p>Every contribution is carefully managed and accounted for, ensuring it directly impacts the people we serve.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP / BOARD -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal"><span class="eyebrow">Our leadership</span><h2>Board of Directors</h2><p class="lede">A dedicated team guiding Stream of Hope's mission across the Busoga region.</p></div>
+    <div class="board-grid">
+      <div class="member reveal">
+        <div class="pic"><img src="assets/img/board/bashabe-gorette-precious.jpg" alt="Bashabe Gorette Precious"></div>
+        <b>Bashabe Gorette Precious</b><span>Founder & Board Chairperson</span>
+      </div>
+      <div class="member reveal">
+        <div class="pic"><img src="assets/img/board/simon-peter-l.jpg" alt="Simon Peter L."></div>
+        <b>Simon Peter L.</b><span>Chief Executive Officer</span>
+      </div>
+      <div class="member reveal">
+        <div class="pic"><img src="assets/img/board/musinze-ian.jpg" alt="Musinze Ian"></div>
+        <b>Musinze Ian</b><span>General Secretary</span>
+      </div>
+      <div class="member reveal">
+        <div class="pic"><img src="assets/img/board/bagumaho-john.jpg" alt="Bagumaho John"></div>
+        <b>Bagumaho John</b><span>Director, Finance</span>
+      </div>
+      <div class="member reveal d1">
+        <div class="pic"><img src="assets/img/board/kisige-sowedi.jpg" alt="Kisige Sowedi"></div>
+        <b>Kisige Sowedi</b><span>Community Care Director</span>
+      </div>
+      <div class="member reveal d1">
+        <div class="pic"><img src="assets/img/board/musaba-ivan-mulinde.jpg" alt="Musaba Ivan Mulinde"></div>
+        <b>Musaba Ivan Mulinde</b><span>Operations</span>
+      </div>
+      <div class="member reveal d1">
+        <div class="pic"><img src="assets/img/board/ntuyo-fred.jpg" alt="Ntuyo Fred"></div>
+        <b>Ntuyo Fred</b><span>Communication Specialist</span>
+      </div>
+      <div class="member reveal d1">
+        <div class="pic"><img src="assets/img/board/wamala-godfrey.jpg" alt="Wamala Godfrey"></div>
+        <b>Wamala Godfrey</b><span>Logistics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-soft">
+  <div class="container">
+    <div class="section-head reveal"><span class="kicker">Our journey</span><h2>Milestones along the way</h2></div>
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">2021</div><p>Started as a small community outreach in Kamuli, helping vulnerable and orphaned children with school fees and basic needs.</p></div>
+      <div class="tl-item reveal"><div class="yr">2023</div><p>Formally registered as an NGO (Reg. No. INDR162455690NB), expanding education, healthcare, and outreach programs.</p></div>
+      <div class="tl-item reveal"><div class="yr">2024</div><p>Launched women's skilling and micro-enterprise initiatives and youth empowerment; hosted medical camps and community events.</p></div>
+      <div class="tl-item reveal"><div class="yr">Today</div><p>Running the Stream of Hope SACCO for community empowerment and developing a Children's Transitional Home.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">Our journey</span><h2>Milestones along the way</h2><p class="lede">Each milestone marks a step toward transforming lives and empowering families for a brighter future.</p></div>
-    <div class="timeline">
-      <div class="tl-item reveal"><div class="yr">2021</div><p>Started as a small community outreach in Kamuli, helping vulnerable and orphaned children with school fees and basic needs.</p></div>
-      <div class="tl-item reveal"><div class="yr">2023</div><p>Formally registered as an NGO (Reg. No. INDR162455690NB), expanding education, healthcare, and outreach programs.</p></div>
-      <div class="tl-item reveal"><div class="yr">2024</div><p>Launched women's skilling and micro-enterprise initiatives and youth empowerment; hosted medical camps and community events in Mbulamuti and Kisozi.</p></div>
-      <div class="tl-item reveal"><div class="yr">Today</div><p>Running the Stream of Hope SACCO for community empowerment and developing a Children's Transitional Home with schooling, vocational training, and a safe place to grow.</p></div>
+    <div class="section-head center reveal"><span class="eyebrow">Where we serve</span><h2>Rooted in Kamuli, Busoga</h2></div>
+    <div class="map-wrap reveal">
+      <div id="soh-map"></div>
+      <div class="map-caption"><b>Stream of Hope Outreach Ministries</b>Fr. Kabogho Road, Kamuli — Busoga Region, Uganda</div>
     </div>
   </div>
 </section>
 
 <section class="section band-soft">
-  <div class="container"><div class="cta-panel reveal">
+  <div class="container"><div class="cta reveal">
     <h2>Walk this journey with us</h2>
     <p>With your partnership, we can extend this lifeline to many more children and families, giving them the opportunity to thrive.</p>
-    <div class="cta-actions"><a href="donate.html" class="btn btn-primary">Donate now</a><a href="contact.html" class="btn btn-ghost-white">Get involved</a></div>
+    <div class="cta-actions"><a href="donate.html" class="btn btn-ochre btn-lg">Donate now</a><a href="contact.html" class="btn btn-outline-white btn-lg">Get involved</a></div>
   </div></div>
 </section>
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a href="index.html" class="brand"><span class="mark"><span>SH</span></span><span>Stream of Hope<small>Outreach Ministries</small></span></a>
+        <img src="assets/img/logo-lockup-white.svg" alt="Stream of Hope Outreach Ministries">
         <p>A registered Ugandan non-profit rescuing and empowering vulnerable children, families, and women in the Busoga region.</p>
         <div class="socials">
-          <a href="https://www.facebook.com/streamofhopeug/" aria-label="Facebook">f</a>
-          <a href="https://x.com/streamofhopeug" aria-label="X">x</a>
+          <a href="https://www.facebook.com/streamofhopeug/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://x.com/streamofhopeug" target="_blank" rel="noopener" aria-label="X">x</a>
           <a data-soh-mail aria-label="Email">@</a>
         </div>
       </div>
       <div><h4>Explore</h4><a href="about.html">About us</a><a href="programs.html">Programs</a><a href="sacco.html">Stream of Hope SACCO</a><a href="stories.html">Stories</a><a href="gallery.html">Gallery</a></div>
       <div><h4>Get involved</h4><a href="sponsor.html">Sponsor an area</a><a href="donate.html">Donate</a><a href="contact.html">Volunteer</a><a href="contact.html">Partner</a></div>
-      <div><h4>Registration</h4><a style="cursor:default">NGO Reg. No. INDR162455690NB</a><a style="cursor:default">Permit: MIA/NB/2023/06/5690</a><a style="cursor:default">Fr. Kabogho Road, Kamuli</a><a style="cursor:default">Busoga Region, Uganda</a></div>
+      <div><h4>Registration</h4><a style="cursor:default">NGO Reg. INDR162455690NB</a><a style="cursor:default">Permit MIA/NB/2023/06/5690</a><a style="cursor:default">Fr. Kabogho Road, Kamuli</a><a style="cursor:default">Busoga Region, Uganda</a></div>
     </div>
     <div class="foot-bottom">
       <span>&copy; <span id="year">2026</span> Stream of Hope Outreach Ministries. All rights reserved.</span>
@@ -105,6 +172,7 @@
     </div>
   </div>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
