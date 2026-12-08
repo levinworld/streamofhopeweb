@@ -125,6 +125,18 @@ The contact form can email submissions straight to your inbox using Formspree (f
 That's it. Messages now arrive in your inbox automatically. Until you set it, the form falls back
 to opening WhatsApp or email, so nothing is lost.
 
+
+## Important: after you redeploy, hard-refresh
+The CSS and JavaScript now load with a version tag so browsers fetch the newest version.
+If you ever still see an old look after updating, hard-refresh once (Ctrl+Shift+R, or Cmd+Shift+R on Mac).
+
+## The SACCO app showcase
+The SACCO page now showcases the Stream of Hope SACCO member app: a feature list (direct deposits,
+statements and receipts, loans and goals, joint projects and campaigns, marketplace, Hope Points),
+a cleaned dashboard screenshot (figures blurred, taglines removed), and a "coming soon to Play Store
+and App Store" section. To swap in a better screenshot later, replace
+assets/img/sacco/sacco-dashboard.jpg (keep the same name).
+
 ## DEPLOYING, GitHub → Netlify → your custom domain
 
 ### First time
