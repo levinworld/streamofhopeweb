@@ -26,14 +26,14 @@
   // Try to load live settings from the CMS-managed JSON (works on the live site).
   function loadJSON(url){return fetch(url).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
   Promise.all([loadJSON('content/settings.json'),loadJSON('content/social.json')]).then(function(res){
-    if(res[0]) Object.assign(window.SOH,res[0]);
+    if(res[0]){Object.assign(window.SOH,res[0]); if(res[0].formspree_id) window.SOH_FORMSPREE=res[0].formspree_id;}
     if(res[1]) window.SOH.social=Object.assign(window.SOH.social||{},res[1]);
     applySettings();
   });
   function applySettings(){
     document.querySelectorAll('[data-soh]').forEach(function(el){var k=el.dataset.soh;if(window.SOH[k])el.textContent=window.SOH[k];});
     document.querySelectorAll('a[data-soh-wa]').forEach(function(a){a.href='https://wa.me/'+window.SOH.whatsapp;});
-    document.querySelectorAll('a[data-soh-mail]').forEach(function(a){a.href='mailto:'+window.SOH.email;a.textContent=a.textContent.indexOf('@')>-1?window.SOH.email:a.textContent;});
+    document.querySelectorAll('a[data-soh-mail]').forEach(function(a){a.href='mailto:'+window.SOH.email;if(a.children.length===0&&a.textContent.indexOf('@')>-1)a.textContent=window.SOH.email;});
     document.querySelectorAll('a[data-soh-tel]').forEach(function(a){a.href='tel:'+(window.SOH.phone||'').replace(/\s/g,'');});
   }
 
@@ -116,7 +116,10 @@
     });
   }
 
-  /* Generic forms -> email + WhatsApp */
+  /* Generic forms -> Formspree (if configured) + WhatsApp/email fallback.
+     Set your Formspree form ID below (create a free form at formspree.io).
+     Example: window.SOH_FORMSPREE = "xbljkqrd"; */
+  window.SOH_FORMSPREE = window.SOH_FORMSPREE || "YOUR_FORMSPREE_ID";
   document.querySelectorAll('form[data-route]').forEach(function(form){
     form.addEventListener('submit',function(e){
       e.preventDefault();
@@ -126,8 +129,22 @@
       var msg=form.querySelector('.form-msg');
       var wa='https://wa.me/'+window.SOH.whatsapp+'?text='+encodeURIComponent(summary);
       var mail='mailto:'+window.SOH.email+'?subject='+encodeURIComponent('Website enquiry, '+reason)+'&body='+encodeURIComponent(summary);
-      if(msg){msg.className='form-msg ok';
-        msg.innerHTML='Thanks'+(name?', '+name.split(' ')[0]:'')+'! Send your message via <a href="'+wa+'" target="_blank" style="color:#1eb457;font-weight:700">WhatsApp</a> or <a href="'+mail+'" style="color:#2b4a8b;font-weight:700">email</a>.';}
+      var useFormspree = form.hasAttribute('data-formspree') && window.SOH_FORMSPREE && window.SOH_FORMSPREE!=="YOUR_FORMSPREE_ID";
+      if(useFormspree){
+        var btn=form.querySelector('button[type="submit"]'); if(btn){btn.disabled=true;btn.textContent='Sending...';}
+        fetch('https://formspree.io/f/'+window.SOH_FORMSPREE,{
+          method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)
+        }).then(function(r){
+          if(btn){btn.disabled=false;btn.textContent='Send message';}
+          if(r.ok){form.reset();if(msg){msg.className='form-msg ok';msg.innerHTML='Thank you'+(name?', '+name.split(' ')[0]:'')+'! Your message has been sent. We will reply soon.';}}
+          else{showFallback();}
+        }).catch(showFallback);
+      } else { showFallback(); }
+      function showFallback(){
+        var btn=form.querySelector('button[type="submit"]'); if(btn){btn.disabled=false;btn.textContent='Send message';}
+        if(msg){msg.className='form-msg ok';
+          msg.innerHTML='Thanks'+(name?', '+name.split(' ')[0]:'')+'! Send your message via <a href="'+wa+'" target="_blank" style="color:#1eb457;font-weight:700">WhatsApp</a> or <a href="'+mail+'" style="color:#2b4a8b;font-weight:700">email</a>.';}
+      }
     });
   });
 
@@ -218,9 +235,8 @@
       rot-=0.18;
       requestAnimationFrame(draw);
     }
-    var started=false;
-    var gio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;draw();}});},{threshold:.2});
-    gio.observe(globe);
+    // Start immediately so the globe is never blank, even before scroll.
+    draw();
   }
 
   /* ============ (legacy) Leaflet map, if present ============ */

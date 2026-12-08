@@ -11,12 +11,12 @@
       "tall": false
     },
     {
-      "image": "/assets/img/photos/gen-child-smile-1.jpg",
+      "image": "/assets/img/splash/splash-hero-children.jpg",
       "caption": "Child",
       "tall": false
     },
     {
-      "image": "/assets/img/photos/gen-child-smile-3.jpg",
+      "image": "/assets/img/splash/splash-community.jpg",
       "caption": "Child",
       "tall": true
     },
@@ -31,12 +31,12 @@
       "tall": false
     },
     {
-      "image": "/assets/img/photos/gen-lab-1.jpg",
+      "image": "/assets/img/splash/splash-students.jpg",
       "caption": "Computer lab",
       "tall": false
     },
     {
-      "image": "/assets/img/photos/gen-family-1.jpg",
+      "image": "/assets/img/splash/splash-woman-craft.jpg",
       "caption": "Family",
       "tall": true
     },
@@ -46,7 +46,7 @@
       "tall": false
     },
     {
-      "image": "/assets/img/photos/gen-child-smile-2.jpg",
+      "image": "/assets/img/splash/splash-children-joy.jpg",
       "caption": "Child",
       "tall": false
     },
@@ -56,7 +56,7 @@
       "tall": false
     },
     {
-      "image": "/assets/img/photos/gen-boy-smile.jpg",
+      "image": "/assets/img/splash/splash-community.jpg",
       "caption": "Child",
       "tall": false
     }

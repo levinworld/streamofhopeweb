@@ -77,6 +77,13 @@ search: Pexels and Unsplash for "liquid soap making", "handmade soap", "exercise
 
 ---
 
+
+## About the photos
+Sensitive photos (the computer lab, and images showing children or parents in vulnerable
+circumstances) were removed from the public site. They are replaced with dignified, free-license
+HD images (Unsplash, free to use). Your authentic Ufundi craft photos are kept. Replace any image
+with your own through the admin dashboard whenever you like.
+
 ## STEP 3, the logo
 Your winged "Dedicated to Serve" badge is used site wide, cleaned up with a transparent
 background. Files in `assets/img/`: `logo-badge-160.png` (header), `logo-badge-disc-160.png`
@@ -107,6 +114,16 @@ To collect form submissions automatically, connect the contact form to a free se
 Formspree or EmailJS.
 
 ---
+
+
+## Contact form email (Formspree, optional but recommended)
+The contact form can email submissions straight to your inbox using Formspree (free tier).
+1. Go to formspree.io, sign up (free), and create a new form. Set the email to info@streamofhopeug.org.
+2. Formspree gives you a form ID that looks like "xbljkqrd".
+3. In the admin dashboard, open Site Settings and paste that ID into "Formspree form ID". Save.
+   (Or edit content/settings.json and set "formspree_id".)
+That's it. Messages now arrive in your inbox automatically. Until you set it, the form falls back
+to opening WhatsApp or email, so nothing is lost.
 
 ## DEPLOYING, GitHub → Netlify → your custom domain
 

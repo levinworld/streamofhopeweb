@@ -400,3 +400,101 @@ p{margin:0 0 1rem}
 .accent-blob.b2{width:200px;height:200px;background:rgba(58,95,176,.16);bottom:-50px;left:-30px;animation-delay:-5s}
 .band-soft .container,.band-warm .container{position:relative;z-index:1}
 @keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-24px)}}
+
+/* ========================================================
+   v5 ENHANCEMENTS: richer graphics, floating panes,
+   equal tiles, decorative art
+   ======================================================== */
+
+/* --- Equal-height tiles / alignment fixes --- */
+.cards{grid-template-columns:repeat(3,1fr);align-items:stretch}
+@media(max-width:940px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+.card{height:100%}
+.card-body{min-height:180px}
+.card-body p{min-height:0}
+.sponsor-grid{grid-template-columns:repeat(4,1fr);align-items:stretch}
+@media(max-width:940px){.sponsor-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sponsor-grid{grid-template-columns:1fr}}
+.sponsor-card{height:100%}
+.sponsor-card .sc-body{min-height:150px}
+.values{align-items:stretch}
+.value{height:100%}
+.feature-row{align-items:start}
+.quote-grid .quote{height:100%}
+
+/* --- Decorative section dividers (soft wave) --- */
+.wave-top{position:relative}
+.wave-top::before{content:"";position:absolute;top:-1px;left:0;right:0;height:60px;background:inherit;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C300 0 900 0 1200 60 Z' fill='black'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C300 0 900 0 1200 60 Z' fill='black'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;}
+
+/* --- Floating glass panes (decorative, on dark/photo sections) --- */
+.float-pane{position:absolute;border-radius:16px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 40px rgba(0,0,0,.18);z-index:3;animation:floaty 9s ease-in-out infinite}
+.float-pane .fp-num{font-size:1.5rem;font-weight:800;color:#fff;line-height:1}
+.float-pane .fp-lbl{font-size:.72rem;color:rgba(255,255,255,.85);font-weight:600}
+.float-pane.fp-ochre{background:rgba(242,166,59,.92);border-color:rgba(255,255,255,.3)}
+.float-pane.fp-ochre .fp-num,.float-pane.fp-ochre .fp-lbl{color:#3a2a10}
+
+/* --- Decorative floating dots/shapes layer --- */
+.deco-shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.deco-shapes span{position:absolute;display:block;border-radius:50%;opacity:.5}
+.deco-shapes .s1{width:14px;height:14px;background:var(--ochre);top:18%;left:8%;animation:floaty 7s ease-in-out infinite}
+.deco-shapes .s2{width:10px;height:10px;background:var(--blue-bright);top:62%;left:14%;animation:floaty 9s ease-in-out infinite reverse}
+.deco-shapes .s3{width:18px;height:18px;border:3px solid var(--ochre);background:none;top:28%;right:10%;animation:floaty 8s ease-in-out infinite}
+.deco-shapes .s4{width:8px;height:8px;background:var(--leaf);bottom:20%;right:16%;animation:floaty 6s ease-in-out infinite}
+.deco-ring{position:absolute;border-radius:50%;border:2px dashed rgba(43,74,139,.12);z-index:0;pointer-events:none}
+
+/* --- Globe section: fill the space --- */
+.globe-stage{min-height:560px}
+.globe-orbit{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.1);z-index:1}
+.globe-orbit.o1{width:600px;height:600px;animation:spin 40s linear infinite}
+.globe-orbit.o2{width:720px;height:720px;animation:spin 60s linear infinite reverse}
+.globe-orbit .sat{position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--ochre);box-shadow:0 0 12px var(--ochre)}
+.globe-orbit.o2 .sat{background:var(--blue-bright);box-shadow:0 0 12px var(--blue-bright)}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.globe-stat{position:absolute;z-index:4;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.8rem 1.1rem;box-shadow:0 12px 40px rgba(0,0,0,.2);animation:floaty 8s ease-in-out infinite}
+.globe-stat b{display:block;font-size:1.4rem;font-weight:800;color:var(--ochre);line-height:1}
+.globe-stat span{font-size:.72rem;color:rgba(255,255,255,.85);font-weight:600}
+.globe-stat.gs1{top:8%;right:4%}
+.globe-stat.gs2{bottom:12%;left:0;animation-delay:-4s}
+
+/* --- Section eyebrow decorative line --- */
+.section-head.center .eyebrow{position:relative}
+
+/* --- Image hover polish on all photos --- */
+.photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:inherit;pointer-events:none}
+
+/* --- Gradient text accent for key numbers --- */
+.stat .num{background:linear-gradient(120deg,var(--ochre),#ffce7a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+@media(max-width:940px){
+  .globe-orbit.o1{width:420px;height:420px}.globe-orbit.o2{width:500px;height:500px}
+  .globe-stat.gs1{top:2%;right:0}.float-pane{display:none}
+}
+
+/* ---- Contact page components ---- */
+.contact-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ca-card{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow-xs);transition:.2s;color:var(--ink)}
+.ca-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.ca-card b{font-size:1.05rem;margin-top:.4rem}
+.ca-card span{color:var(--muted);font-size:.92rem}
+.ca-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.ca-ic svg{width:24px;height:24px}
+.ca-blue{background:var(--blue)}.ca-green{background:#25d366}.ca-ochre{background:var(--ochre)}
+@media(max-width:760px){.contact-actions{grid-template-columns:1fr}}
+
+.help-list{margin-top:1.4rem;display:flex;flex-direction:column;gap:14px}
+.help-item{display:flex;gap:1rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--shadow-xs)}
+.help-item .hi-ic{font-size:1.5rem;flex:none}
+.help-item b{color:var(--ink)}
+.help-item p{margin:.2rem 0 0;color:var(--muted);font-size:.92rem}
+
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.visit-info{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;box-shadow:var(--shadow-sm)}
+.vi-row{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.2rem}
+.vi-row .vi-ic{font-size:1.4rem;flex:none}
+.vi-row b{display:block;color:var(--ink)}
+.vi-row span{color:var(--muted);font-size:.93rem}
+.visit-map{background:linear-gradient(135deg,var(--blue-d),var(--blue-dd));border-radius:var(--r-lg);overflow:hidden;position:relative}
+@media(max-width:860px){.visit-grid{grid-template-columns:1fr;gap:28px}}

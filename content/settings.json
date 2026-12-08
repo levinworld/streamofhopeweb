@@ -5,9 +5,10 @@
   "momo": "MTN MoMo: +256 775 230 868",
   "airtel": "Airtel Money: +256 740 738 213",
   "bankName": "DFCU Bank",
-  "bankAcct": "USD A/C 02410011842477 · Swift DFCUUGKA",
+  "bankAcct": "USD A/C 02410011842477 \u00b7 Swift DFCUUGKA",
   "address": "Namwendwa Road, Kamuli, Busoga Region, Uganda",
   "lat": 0.947,
   "lng": 33.12,
-  "place": "Kamuli, Busoga, Uganda"
+  "place": "Kamuli, Busoga, Uganda",
+  "formspree_id": "YOUR_FORMSPREE_ID"
 }
