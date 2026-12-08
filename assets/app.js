@@ -1,20 +1,41 @@
-/* Stream of Hope — v3 interactivity */
+/* Stream of Hope v4 interactivity */
 (function(){
   "use strict";
 
   /* ============================================================
-     ORGANIZATION SETTINGS — EDIT THESE (used across the site)
+     ORGANIZATION SETTINGS
+     These defaults are overridden by content/settings.json, which
+     you edit in the admin dashboard (yoursite.com/admin). Editing
+     there updates the whole site. You can also edit them here.
      ============================================================ */
   window.SOH = {
-    email: "info@streamofhopeministries.org",   // <-- your real email
-    whatsapp: "256700000000",                    // <-- WhatsApp, intl format, digits only
-    momo: "MTN MoMo: 07XX XXX XXX (Stream of Hope)",
-    airtel: "Airtel Money: 07XX XXX XXX (Stream of Hope)",
+    email: "info@streamofhopeug.org",
+    phone: "+256 200 930 599",
+    whatsapp: "256751997922",
+    momo: "MTN MoMo: +256 775 230 868",
+    airtel: "Airtel Money: +256 740 738 213",
     bankName: "DFCU Bank",
     bankAcct: "USD A/C 02410011842477 · Swift DFCUUGKA",
-    // Location for the rolling map (Kamuli, Busoga, Uganda)
-    lat: 0.9470, lng: 33.1200, place: "Kamuli, Busoga — Uganda"
+    lat: 0.9470, lng: 33.1200, place: "Kamuli, Busoga, Uganda",
+    social: {
+      facebook: "https://www.facebook.com/streamofhopeug/",
+      x: "https://x.com/streamofhopeug"
+    }
   };
+
+  // Try to load live settings from the CMS-managed JSON (works on the live site).
+  function loadJSON(url){return fetch(url).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  Promise.all([loadJSON('content/settings.json'),loadJSON('content/social.json')]).then(function(res){
+    if(res[0]) Object.assign(window.SOH,res[0]);
+    if(res[1]) window.SOH.social=Object.assign(window.SOH.social||{},res[1]);
+    applySettings();
+  });
+  function applySettings(){
+    document.querySelectorAll('[data-soh]').forEach(function(el){var k=el.dataset.soh;if(window.SOH[k])el.textContent=window.SOH[k];});
+    document.querySelectorAll('a[data-soh-wa]').forEach(function(a){a.href='https://wa.me/'+window.SOH.whatsapp;});
+    document.querySelectorAll('a[data-soh-mail]').forEach(function(a){a.href='mailto:'+window.SOH.email;a.textContent=a.textContent.indexOf('@')>-1?window.SOH.email:a.textContent;});
+    document.querySelectorAll('a[data-soh-tel]').forEach(function(a){a.href='tel:'+(window.SOH.phone||'').replace(/\s/g,'');});
+  }
 
   /* Mobile nav */
   var toggle=document.querySelector('.nav-toggle'), links=document.querySelector('.nav-links');
@@ -89,7 +110,7 @@
       ================================================ */
       var text=encodeURIComponent('Hello Stream of Hope! I would like to make a '+freqTxt.toLowerCase()+' gift of '+amount+' towards "'+desigTxt+'".'+(name?' My name is '+name+'.':'')+' Please share payment details.');
       var wa='https://wa.me/'+window.SOH.whatsapp+'?text='+text;
-      var mail='mailto:'+window.SOH.email+'?subject='+encodeURIComponent('Donation pledge — '+desigTxt)+'&body='+text;
+      var mail='mailto:'+window.SOH.email+'?subject='+encodeURIComponent('Donation pledge, '+desigTxt)+'&body='+text;
       if(msg){msg.className='form-msg ok';
         msg.innerHTML='Thank you'+(name?', '+name.split(' ')[0]:'')+'! Complete your '+freqTxt.toLowerCase()+' gift of '+amount+': <a href="'+wa+'" target="_blank" style="color:#1eb457;font-weight:700">WhatsApp us</a> or <a href="'+mail+'" style="color:#2b4a8b;font-weight:700">email us</a>. You can also use the mobile-money or bank details shown here.';}
     });
@@ -104,7 +125,7 @@
       var summary='Name: '+name+'\nEmail: '+email+'\nInterest: '+reason+'\n\n'+body;
       var msg=form.querySelector('.form-msg');
       var wa='https://wa.me/'+window.SOH.whatsapp+'?text='+encodeURIComponent(summary);
-      var mail='mailto:'+window.SOH.email+'?subject='+encodeURIComponent('Website enquiry — '+reason)+'&body='+encodeURIComponent(summary);
+      var mail='mailto:'+window.SOH.email+'?subject='+encodeURIComponent('Website enquiry, '+reason)+'&body='+encodeURIComponent(summary);
       if(msg){msg.className='form-msg ok';
         msg.innerHTML='Thanks'+(name?', '+name.split(' ')[0]:'')+'! Send your message via <a href="'+wa+'" target="_blank" style="color:#1eb457;font-weight:700">WhatsApp</a> or <a href="'+mail+'" style="color:#2b4a8b;font-weight:700">email</a>.';}
     });
@@ -112,7 +133,8 @@
 
   /* Sponsor modal */
   var modal=document.getElementById('sponsorModal');
-  if(modal){
+  function bindSponsorCards(){
+    if(!modal) return;
     var mImg=modal.querySelector('[data-m="img"]'), mTitle=modal.querySelector('[data-m="title"]'),
         mMeta=modal.querySelector('[data-m="meta"]'), mDesc=modal.querySelector('[data-m="desc"]'),
         mHow=modal.querySelector('[data-m="how"]'), mWa=modal.querySelector('[data-m="wa"]'), mMail=modal.querySelector('[data-m="mail"]');
@@ -123,15 +145,21 @@
       mHow.innerHTML=steps.map(function(s,i){return '<li><span class="n">'+(i+1)+'</span><span>'+s+'</span></li>';}).join('');
       var text=encodeURIComponent('Hello Stream of Hope! I would like to sponsor: '+d.title+'. Please tell me how to proceed.');
       mWa.href='https://wa.me/'+window.SOH.whatsapp+'?text='+text;
-      mMail.href='mailto:'+window.SOH.email+'?subject='+encodeURIComponent('Sponsorship — '+d.title)+'&body='+text;
+      mMail.href='mailto:'+window.SOH.email+'?subject='+encodeURIComponent('Sponsorship, '+d.title)+'&body='+text;
       modal.classList.add('open');document.body.style.overflow='hidden';
     }
     function closeM(){modal.classList.remove('open');document.body.style.overflow='';}
-    document.querySelectorAll('.sponsor-card').forEach(function(c){c.addEventListener('click',function(){openM(c);});});
-    modal.querySelector('.modal-close').addEventListener('click',closeM);
-    modal.querySelector('.modal-back').addEventListener('click',closeM);
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+    document.querySelectorAll('.sponsor-card').forEach(function(c){
+      if(c._bound) return; c._bound=true;
+      c.addEventListener('click',function(){openM(c);});
+    });
+    if(!modal._bound){modal._bound=true;
+      modal.querySelector('.modal-close').addEventListener('click',closeM);
+      modal.querySelector('.modal-back').addEventListener('click',closeM);
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+    }
   }
+  bindSponsorCards();
 
   /* Inject org details */
   document.querySelectorAll('[data-soh]').forEach(function(el){var k=el.dataset.soh;if(window.SOH[k])el.textContent=window.SOH[k];});
@@ -139,7 +167,63 @@
   document.querySelectorAll('a[data-soh-mail]').forEach(function(a){a.href='mailto:'+window.SOH.email;});
   var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
 
-  /* ============ ROLLING ZOOM-TO-LOCATION MAP ============ */
+  /* ============ ROTATING GLOBE (canvas, no network) ============ */
+  var globe=document.getElementById('soh-globe');
+  if(globe&&globe.getContext){
+    var ctx=globe.getContext('2d'), W=globe.width, H=globe.height, R=W*0.42, cx=W/2, cy=H/2;
+    // Simplified landmass points (lat,lng) sampled so continents read; Uganda emphasised.
+    var land=[];
+    // generate pseudo-continents via a coarse grid with a mask function
+    function isLand(lat,lng){
+      // crude continental masks (good enough for a stylised globe)
+      function box(la1,la2,lo1,lo2){return lat>=la1&&lat<=la2&&lng>=lo1&&lng<=lo2;}
+      return (
+        box(-35,37,-18,52)||            // Africa + Arabia
+        box(8,72,-12,45)||              // Europe
+        box(5,75,45,180)||              // Asia
+        box(-45,-10,112,155)||          // Australia
+        box(7,72,-168,-52)||            // N America
+        box(-56,12,-82,-34)             // S America
+      );
+    }
+    for(var la=-80;la<=80;la+=4){
+      for(var lo=-180;lo<=180;lo+=4){
+        if(isLand(la,lo)) land.push([la,lo]);
+      }
+    }
+    var UG=[1.0,33.0]; // Uganda approx
+    var rot=0;
+    function project(lat,lng,rot){
+      var la=lat*Math.PI/180, lo=(lng+rot)*Math.PI/180;
+      var x=Math.cos(la)*Math.sin(lo), y=Math.sin(la), z=Math.cos(la)*Math.cos(lo);
+      return {x:cx+x*R, y:cy-y*R, z:z};
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      // ocean sphere
+      var grd=ctx.createRadialGradient(cx-R*0.3,cy-R*0.3,R*0.2,cx,cy,R);
+      grd.addColorStop(0,'#3a5fb0'); grd.addColorStop(1,'#1b2f5e');
+      ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=grd;ctx.fill();
+      // land dots
+      for(var i=0;i<land.length;i++){
+        var p=project(land[i][0],land[i][1],rot);
+        if(p.z>0){
+          var a=0.35+p.z*0.55;
+          ctx.beginPath();ctx.arc(p.x,p.y,1.7+p.z*1.2,0,7);
+          ctx.fillStyle='rgba(150,195,255,'+a+')';ctx.fill();
+        }
+      }
+      // atmosphere rim
+      ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.strokeStyle='rgba(140,185,255,.5)';ctx.lineWidth=2;ctx.stroke();
+      rot-=0.18;
+      requestAnimationFrame(draw);
+    }
+    var started=false;
+    var gio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;draw();}});},{threshold:.2});
+    gio.observe(globe);
+  }
+
+  /* ============ (legacy) Leaflet map, if present ============ */
   var mapEl=document.getElementById('soh-map');
   if(mapEl&&window.L){
     var map=L.map('soh-map',{zoomControl:false,scrollWheelZoom:false,dragging:true,attributionControl:true})
@@ -150,7 +234,7 @@
     var tileErrors=0;
     primary.on('tileerror',function(){
       tileErrors++;
-      if(tileErrors===4){ // primary failing — swap to OSM standard
+      if(tileErrors===4){ // primary failing, swap to OSM standard
         map.removeLayer(primary);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
           attribution:'&copy; OpenStreetMap contributors',maxZoom:18
@@ -178,3 +262,59 @@
     setTimeout(function(){map.invalidateSize();},300);
   }
 })();
+
+  /* ============ CMS-DRIVEN DYNAMIC SECTIONS ============
+     These render from the JSON files you edit in /admin.
+     If the JSON can't be loaded (e.g. local file preview),
+     the HTML already on the page is kept as a fallback. */
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // Board/leadership grid
+  var boardGrid=document.querySelector('[data-cms="board"]');
+  if(boardGrid){
+    loadJSON('content/board.json').then(function(d){
+      if(!d||!d.members||!d.members.length) return;
+      boardGrid.innerHTML=d.members.map(function(m,i){
+        return '<div class="member reveal'+(i%4?' d'+(i%4):'')+'">'+
+          '<div class="pic"><img src="'+esc(m.photo)+'" alt="'+esc(m.name)+'"></div>'+
+          '<b>'+esc(m.name)+'</b><span>'+esc(m.role)+'</span></div>';
+      }).join('');
+      revealNew(boardGrid);
+    });
+  }
+
+  // Sponsor children grid
+  var childGrid=document.querySelector('[data-cms="children"]');
+  if(childGrid){
+    loadJSON('content/children.json').then(function(d){
+      if(!d||!d.children||!d.children.length) return;
+      childGrid.innerHTML=d.children.map(function(c,i){
+        var how="Choose monthly or one-off sponsorship|We share "+c.name+"'s school and progress details|Send your gift via mobile money, bank, or WhatsApp|Receive termly updates on their progress";
+        return '<button class="sponsor-card reveal'+(i%3?' d'+(i%3):'')+'" data-cat="child"'+
+          ' data-img="'+esc(c.photo)+'" data-title="'+esc(c.name+', '+c.age+' · '+c.location)+'"'+
+          ' data-meta="Education Sponsorship · $'+esc(c.monthly)+'/month"'+
+          ' data-desc="'+esc(c.story)+'" data-how="'+esc(how)+'">'+
+          '<div class="sc-media"><img src="'+esc(c.photo)+'" alt="'+esc(c.name)+'"><span class="badge">Education</span></div>'+
+          '<div class="sc-body"><h3>'+esc(c.name)+', '+esc(c.age)+'</h3><div class="meta">'+esc(c.location)+' · Education</div>'+
+          '<p>'+esc(c.short)+'</p><div class="progress"><span style="width:'+esc(c.progress)+'%"></span></div>'+
+          '<div class="progress-lbl">'+esc(c.progress)+'% of yearly support pledged</div></div></button>';
+      }).join('');
+      revealNew(childGrid);
+      bindSponsorCards();
+    });
+  }
+
+  // Gallery
+  var galleryEl=document.querySelector('[data-cms="gallery"]');
+  if(galleryEl){
+    loadJSON('content/gallery.json').then(function(d){
+      if(!d||!d.photos||!d.photos.length) return;
+      galleryEl.innerHTML=d.photos.map(function(p){
+        return '<figure'+(p.tall?' class="tall"':'')+'><img src="'+esc(p.image)+'" alt="'+esc(p.caption||'')+'"></figure>';
+      }).join('');
+    });
+  }
+
+  function revealNew(root){
+    root.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }

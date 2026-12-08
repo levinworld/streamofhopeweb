@@ -1,0 +1,44 @@
+{
+  "members": [
+    {
+      "name": "Bashabe Gorette Precious",
+      "role": "Founder & Board Chairperson",
+      "photo": "/assets/img/board/bashabe-gorette-precious.jpg"
+    },
+    {
+      "name": "Simon Peter L.",
+      "role": "Chief Executive Officer",
+      "photo": "/assets/img/board/simon-peter-l.jpg"
+    },
+    {
+      "name": "Musinze Ian",
+      "role": "General Secretary",
+      "photo": "/assets/img/board/musinze-ian.jpg"
+    },
+    {
+      "name": "Bagumaho John",
+      "role": "Director, Finance",
+      "photo": "/assets/img/board/bagumaho-john.jpg"
+    },
+    {
+      "name": "Kisige Sowedi",
+      "role": "Community Care Director",
+      "photo": "/assets/img/board/kisige-sowedi.jpg"
+    },
+    {
+      "name": "Musaba Ivan Mulinde",
+      "role": "Operations",
+      "photo": "/assets/img/board/musaba-ivan-mulinde.jpg"
+    },
+    {
+      "name": "Ntuyo Fred",
+      "role": "Communication Specialist",
+      "photo": "/assets/img/board/ntuyo-fred.jpg"
+    },
+    {
+      "name": "Wamala Godfrey",
+      "role": "Logistics",
+      "photo": "/assets/img/board/wamala-godfrey.jpg"
+    }
+  ]
+}

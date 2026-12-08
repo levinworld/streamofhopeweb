@@ -1,0 +1,151 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/img/uploads"
+public_folder: "assets/img/uploads"
+
+site_url: https://streamofhopeug.org
+display_url: https://streamofhopeug.org
+logo_url: /assets/img/logo-badge-160.png
+
+collections:
+  # ---------- GLOBAL SETTINGS ----------
+  - name: settings
+    label: "Site Settings"
+    files:
+      - name: contact
+        label: "Contact & Payment Details"
+        file: "content/settings.json"
+        description: "Email, phones, WhatsApp, mobile money, bank, and map location. These appear across the whole site."
+        fields:
+          - { name: email, label: "Email address", widget: string }
+          - { name: phone, label: "Phone (Call)", widget: string }
+          - { name: whatsapp, label: "WhatsApp number (digits only, e.g. 256751997922)", widget: string }
+          - { name: momo, label: "MTN Mobile Money line", widget: string }
+          - { name: airtel, label: "Airtel Money line", widget: string }
+          - { name: bankName, label: "Bank name", widget: string }
+          - { name: bankAcct, label: "Bank account details", widget: string }
+          - { name: address, label: "Physical address", widget: string }
+          - { name: lat, label: "Map latitude", widget: number, value_type: float, step: 0.0001 }
+          - { name: lng, label: "Map longitude", widget: number, value_type: float, step: 0.0001 }
+          - { name: place, label: "Location label", widget: string }
+      - name: social
+        label: "Social Media Links"
+        file: "content/social.json"
+        description: "Your social media profile links."
+        fields:
+          - { name: facebook, label: "Facebook URL", widget: string, required: false }
+          - { name: x, label: "X / Twitter URL", widget: string, required: false }
+          - { name: instagram, label: "Instagram URL", widget: string, required: false }
+          - { name: youtube, label: "YouTube URL", widget: string, required: false }
+          - { name: tiktok, label: "TikTok URL", widget: string, required: false }
+          - { name: linkedin, label: "LinkedIn URL", widget: string, required: false }
+
+  # ---------- HOMEPAGE ----------
+  - name: homepage
+    label: "Homepage"
+    files:
+      - name: hero
+        label: "Hero (top banner)"
+        file: "content/home.json"
+        fields:
+          - { name: eyebrow, label: "Small handwritten label", widget: string }
+          - { name: heading, label: "Main heading", widget: string }
+          - { name: subheading, label: "Paragraph under heading", widget: text }
+          - name: slides
+            label: "Background slideshow images"
+            widget: list
+            summary: "{{fields.image}}"
+            field: { name: image, label: "Image", widget: image }
+          - name: stats
+            label: "Impact numbers"
+            widget: list
+            fields:
+              - { name: number, label: "Number", widget: string }
+              - { name: label, label: "Label", widget: string }
+
+  # ---------- SPONSOR A CHILD ----------
+  - name: children
+    label: "Sponsor a Child"
+    files:
+      - name: children
+        label: "Children available for sponsorship"
+        file: "content/children.json"
+        description: "Add, edit, or remove children shown on the Sponsor page."
+        fields:
+          - name: children
+            label: "Children"
+            widget: list
+            summary: "{{fields.name}} ({{fields.age}})"
+            fields:
+              - { name: name, label: "Child's name", widget: string }
+              - { name: age, label: "Age", widget: number }
+              - { name: location, label: "Location/Village", widget: string }
+              - { name: photo, label: "Photo", widget: image }
+              - { name: short, label: "Short line (on the card)", widget: text }
+              - { name: story, label: "Full story (in the pop-up)", widget: text }
+              - { name: monthly, label: "Suggested monthly amount (USD)", widget: number, default: 25 }
+              - { name: progress, label: "Percent pledged (0-100)", widget: number, default: 0 }
+
+  # ---------- BOARD / LEADERSHIP ----------
+  - name: board
+    label: "Board & Leadership"
+    files:
+      - name: board
+        label: "Board of Directors"
+        file: "content/board.json"
+        description: "Add, edit, reorder, or remove leadership members shown on the About page."
+        fields:
+          - name: members
+            label: "Members"
+            widget: list
+            summary: "{{fields.name}} - {{fields.role}}"
+            fields:
+              - { name: name, label: "Full name", widget: string }
+              - { name: role, label: "Role / Title", widget: string }
+              - { name: photo, label: "Portrait photo", widget: image }
+
+  # ---------- STREAM WOMEN ----------
+  - name: streamwomen
+    label: "Stream Women"
+    files:
+      - name: products
+        label: "Products & Equipment"
+        file: "content/stream-women.json"
+        fields:
+          - name: products
+            label: "Product lines"
+            widget: list
+            fields:
+              - { name: title, label: "Product name", widget: string }
+              - { name: tag, label: "Tag label", widget: string }
+              - { name: image, label: "Image", widget: image }
+              - { name: description, label: "Description", widget: text }
+              - { name: input, label: "Input (raw material)", widget: string }
+              - { name: output, label: "Output (finished product)", widget: string }
+          - name: have
+            label: "Equipment we have"
+            widget: list
+            field: { name: item, label: "Item", widget: string }
+          - name: need
+            label: "Equipment we need to scale"
+            widget: list
+            field: { name: item, label: "Item", widget: string }
+
+  # ---------- GALLERY ----------
+  - name: gallery
+    label: "Photo Gallery"
+    files:
+      - name: photos
+        label: "Gallery Photos"
+        file: "content/gallery.json"
+        fields:
+          - name: photos
+            label: "Photos"
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - { name: image, label: "Photo", widget: image }
+              - { name: caption, label: "Caption (alt text)", widget: string, required: false }
+              - { name: tall, label: "Tall (feature) image?", widget: boolean, default: false }

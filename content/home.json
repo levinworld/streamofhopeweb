@@ -1,0 +1,34 @@
+{
+  "eyebrow": "Dedicated to serve",
+  "heading": "Transforming lives with hope in Busoga",
+  "subheading": "For more than five years, Stream of Hope Outreach Ministries has been a beacon of support for vulnerable and orphaned children, struggling families, and women in need, through education, health care, skilling, agriculture, and a community SACCO.",
+  "slides": [
+    {
+      "image": "/assets/img/photos/ufundi-graduate.jpg"
+    },
+    {
+      "image": "/assets/img/photos/gen-child-smile-3.jpg"
+    },
+    {
+      "image": "/assets/img/photos/ufundi-session.jpg"
+    }
+  ],
+  "stats": [
+    {
+      "number": "5+",
+      "label": "Years serving communities"
+    },
+    {
+      "number": "500+",
+      "label": "Children & families reached"
+    },
+    {
+      "number": "6",
+      "label": "Areas of service"
+    },
+    {
+      "number": "1",
+      "label": "Community SACCO"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750">
+<rect width="1000" height="750" fill="#fbf6ee"/>
+<g>
+  <circle cx="820" cy="180" r="95" fill="#dce7f7" opacity=".6"/>
+  <circle cx="180" cy="560" r="70" fill="#dce7f7" opacity=".5"/>
+  <!-- stacked books -->
+  <g transform="translate(300,360)">
+    <rect x="0" y="120" width="420" height="60" rx="10" fill="#2b4a8b"/>
+    <rect x="0" y="120" width="60" height="60" fill="#20386b"/>
+    <rect x="30" y="60" width="400" height="58" rx="10" fill="#f2a63b"/>
+    <rect x="30" y="60" width="58" height="58" fill="#d98a24"/>
+    <rect x="10" y="2" width="410" height="56" rx="10" fill="#5c9a54"/>
+    <rect x="10" y="2" width="56" height="56" fill="#487a41"/>
+  </g>
+  <!-- open book on top -->
+  <g transform="translate(360,150)">
+    <path d="M0 60 Q150 20 150 40 L150 180 Q150 160 0 200 Z" fill="#fff" stroke="#2b4a8b" stroke-width="4"/>
+    <path d="M300 60 Q150 20 150 40 L150 180 Q150 160 300 200 Z" fill="#fff" stroke="#2b4a8b" stroke-width="4"/>
+    <g stroke="#2b4a8b" stroke-width="4" opacity=".4">
+      <line x1="30" y1="80" x2="120" y2="66"/><line x1="30" y1="100" x2="120" y2="86"/><line x1="30" y1="120" x2="120" y2="106"/>
+      <line x1="180" y1="66" x2="270" y2="80"/><line x1="180" y1="86" x2="270" y2="100"/><line x1="180" y1="106" x2="270" y2="120"/>
+    </g>
+  </g>
+</g></svg>

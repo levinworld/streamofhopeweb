@@ -1,134 +1,140 @@
-# Stream of Hope Outreach Ministries — Website
+# Stream of Hope Outreach Ministries, Website
 
-A modern, professional, responsive website for Stream of Hope Outreach Ministries.
-Clean Montserrat typography and airy layout inspired by thewaterproject.org, carrying
-Stream of Hope's royal-blue + sun-ochre identity. Pure static HTML/CSS/JS — no build step,
-no WordPress. Deploys straight to Netlify from GitHub.
+A modern, professional, responsive website with a built in content dashboard.
+Clean Montserrat design, your winged logo, real photos, a rotating globe, and a
+WordPress style admin at `/admin`. Static HTML/CSS/JS, deploys to Netlify from GitHub.
 
 ---
 
 ## Pages
-| File | Purpose |
-|------|---------|
-| `index.html` | Home — hero slider, stats, service areas, **rolling zoom-to-location map**, stories |
-| `about.html` | Story, mission/values, **Board of Directors grid**, milestones, map |
-| `programs.html` | All service areas incl. Agriculture & Climate and the SACCO |
-| `sponsor.html` | Browse & sponsor: individual children + every program area (click-through detail pop-ups) |
-| `sacco.html` | Dedicated Stream of Hope SACCO page |
-| `stories.html` | Beneficiary stories |
-| `gallery.html` | Photo gallery |
-| `donate.html` | Give via MoMo / Airtel / Bank (+ gateway "coming soon") |
-| `contact.html` | Contact form → WhatsApp/email |
-| `404.html` | Friendly not-found page |
-
-Supporting files: `netlify.toml` (caching + security headers), `robots.txt`, `sitemap.xml`.
+Home, About (with leadership grid), Programs, **Stream Women** (SWEA value addition),
+Sponsor, SACCO, Stories, Gallery, Donate, Contact, plus a 404 page.
 
 ---
 
-## STEP 1 — Set your contact & payment details (do this first)
-Open **`assets/app.js`**. At the very top is a `window.SOH` block. Fill in your real values:
+## THE ADMIN DASHBOARD (edit the site yourself)
 
-```js
-window.SOH = {
-  email: "info@streamofhopeministries.org", // your real email
-  whatsapp: "256700000000",   // WhatsApp, international format, digits only
-                              // (0771234567 → "256771234567")
-  momo:   "MTN MoMo: 07XX XXX XXX (Stream of Hope)",
-  airtel: "Airtel Money: 07XX XXX XXX (Stream of Hope)",
-  bankName: "DFCU Bank",
-  bankAcct: "USD A/C 02410011842477 · Swift DFCUUGKA",
-  lat: 0.9470, lng: 33.1200, place: "Kamuli, Busoga — Uganda" // map pin
-};
-```
-These values appear automatically across every page (donate, contact, footer, sponsor pop-ups,
-and the map pin). Update them in this one place only.
+Your site has a free, WordPress style content manager at **`https://yoursite.com/admin`**.
+From there you can edit text, swap images, add or remove sponsored children and board
+members, edit Stream Women products and equipment lists, manage the gallery, and change
+all contact details, payment numbers, and social links, no code needed. It saves your
+changes back to GitHub and Netlify rebuilds the site automatically.
 
----
+### One time setup (about 5 minutes, do this once after deploying)
+The dashboard uses Netlify's free "Identity" login. Turn it on once:
 
-## STEP 2 — Photos
-Your real photos are already built in, optimised to web-HD, under `assets/img/photos/`
-(field/program photos) and `assets/img/board/` (leadership portraits).
+1. Deploy the site to Netlify first (see below).
+2. In Netlify, open your site, go to **Project configuration → Identity** (or the
+   **Identity** tab) and click **Enable Identity**.
+3. Under **Identity → Registration**, set it to **Invite only** (so only you and people
+   you invite can log in).
+4. Under **Identity → Services → Git Gateway**, click **Enable Git Gateway**. This is what
+   lets the dashboard save your edits back to GitHub.
+5. Still under Identity, click **Invite users** and invite your own email address.
+6. Check your email, click the invite link, and set a password.
+7. Go to **`https://yoursite.com/admin`**, log in, and start editing.
 
-To add or replace a photo: drop a `.jpg` into the right folder. To swap one that's already used,
-overwrite it keeping the **same file name** — the site updates automatically. Keep images under
-~500 KB each for fast loading on mobile (resize to ~1600 px wide max).
+That's it. After this, you just visit `/admin`, log in, make changes, and click Publish.
 
-**Dignity note:** the public pages use the positive, hopeful photos (skills, smiles, the computer
-lab, families). The more distressing field photos were intentionally left out of the public site.
+### What you can edit in the dashboard
+- **Site Settings:** email, phone, WhatsApp, MTN MoMo, Airtel Money, bank details, address, map location.
+- **Social Media Links:** Facebook, X, Instagram, YouTube, TikTok, LinkedIn.
+- **Homepage:** hero heading, text, slideshow images, impact numbers.
+- **Sponsor a Child:** add, edit, or remove children (photo, name, age, story, progress).
+- **Board & Leadership:** add, edit, reorder, or remove members and their photos.
+- **Stream Women:** product lines, and the "have / need" equipment lists.
+- **Photo Gallery:** add or remove gallery photos.
 
----
-
-## STEP 3 — The new logo
-A fresh modern logo was designed for you in your brand colours (water-drop + rising sun):
-- `assets/img/logo-lockup.svg` — full logo on light backgrounds (used in the header)
-- `assets/img/logo-lockup-white.svg` — full logo on dark backgrounds (footer)
-- `assets/img/logo-icon.svg` / `logo-icon-blue.svg` — icon only
-- `assets/img/favicon.svg` + `favicon-16/32.png`, `apple-touch-icon.png` — browser tab / phone icons
-
-SVGs are infinitely scalable and crisp on any screen.
+> Changing deeper page wording (paragraphs not in the dashboard) is done by editing the
+> HTML files directly on GitHub (click a file, click the pencil icon, edit, commit). The
+> dashboard covers everything you asked to change most often.
 
 ---
 
-## STEP 4 — The rolling map
-The home and about pages include an animated map (Leaflet) that **zooms from Africa down to
-Kamuli, Busoga** when it scrolls into view, with a pin on your location. It loads map tiles from
-the internet, so it appears once the site is live online (it won't render from a local file
-preview without internet). Change the pin location via `lat`/`lng` in the `SOH` block (Step 1).
+## STEP 1, your contact & payment details (already set)
+These are already filled in with the details you provided:
+- Email: info@streamofhopeug.org
+- Call: +256 200 930 599
+- MTN MoMo: +256 775 230 868
+- Airtel Money: +256 740 738 213
+- WhatsApp: +256 751 997 922
+- Address: Namwendwa Road, Kamuli
+
+To change any of them later, use the dashboard (Site Settings), or edit `content/settings.json`.
 
 ---
 
-## STEP 5 — Fundraising & donations (important)
-**Facebook / social:** Meta's built-in nonprofit "Donate" button pays out only to nonprofits in the
-US, UK, Canada, or Australia — **not Uganda**. Use Facebook for **awareness**: post strong,
-story-driven updates that link back to your donate/sponsor pages.
+## STEP 2, photos
+Real photos are built in under `assets/img/photos/` (programs) and `assets/img/board/`
+(leadership). Replace or add photos through the dashboard, or drop files into those folders
+on GitHub. Keep images under about 500 KB each for fast mobile loading.
 
-**Online gateway (Flutterwave / Pesapal / DPO):** in Uganda, pure-charity nonprofits are often
-rejected unless they sell products/services. **Best route:** register the **Stream of Hope SACCO**
-(a financial cooperative, not pure charity) as the merchant — far more likely to be approved. Once
-approved, connect it at the block marked `PAYMENT GATEWAY HOOK` in `assets/app.js` to switch on the
-"Card & Online Checkout" method on the donate page.
-
-**Works right now (no approval):** MTN MoMo, Airtel Money, DFCU bank transfer, and the pledge
-buttons that route to WhatsApp + email so no donor is lost.
-
-To collect contact-form and pledge submissions automatically (in addition to WhatsApp/email),
-connect the forms to a free no-backend service like **Formspree** or **EmailJS**.
+**Stream Women products:** crafts use your real craft photos. Detergents and books currently
+use clean branded illustrations as placeholders (`assets/img/women/`). Replace them with real
+product photos through the dashboard once you have them. Suggested free photo sources to
+search: Pexels and Unsplash for "liquid soap making", "handmade soap", "exercise books",
+"book binding", "African women cooperative crafts".
 
 ---
 
-## DEPLOYING — GitHub → Netlify → your custom domain
+## STEP 3, the logo
+Your winged "Dedicated to Serve" badge is used site wide, cleaned up with a transparent
+background. Files in `assets/img/`: `logo-badge-160.png` (header), `logo-badge-disc-160.png`
+(footer, keeps the white circle for dark backgrounds), and `favicon-16/32/180.png` for the
+browser tab and phone icon.
 
-Since you already use GitHub + Netlify, here's the flow:
+---
+
+## STEP 4, the rotating globe
+The home and about pages show an animated globe that spins and highlights Kamuli, Busoga.
+It is drawn in the browser (no internet tiles needed), so it always works.
+
+---
+
+## STEP 5, fundraising & donations
+**Facebook / social:** Meta's nonprofit "Donate" button does not pay out to Ugandan
+organizations, so use Facebook for awareness and link to your donate/sponsor pages.
+
+**Online gateway (Flutterwave / Pesapal):** in Uganda, pure charity nonprofits are often
+rejected unless they sell products or services. Best route: register the **Stream of Hope
+SACCO** (a financial cooperative) as the merchant. Once approved, connect it at the block
+marked `PAYMENT GATEWAY HOOK` in `assets/app.js` to switch on card checkout.
+
+**Works now, no approval:** MTN MoMo, Airtel Money, DFCU bank transfer, and the pledge
+buttons that route to WhatsApp and email.
+
+To collect form submissions automatically, connect the contact form to a free service like
+Formspree or EmailJS.
+
+---
+
+## DEPLOYING, GitHub → Netlify → your custom domain
 
 ### First time
-1. Create a new repository on GitHub (e.g. `stream-of-hope-website`).
-2. Upload **all the files in this folder** to the repo (keep the folder structure — `assets/`
-   must stay a subfolder). You can drag-and-drop them in GitHub's web uploader, or push with git.
+1. Create a new GitHub repository (e.g. `stream-of-hope-website`).
+2. Upload **all these files** to the repo, keeping the folder structure (`assets/`, `admin/`,
+   `content/` must stay as folders). Drag and drop in GitHub's uploader, or push with git.
 3. In Netlify: **Add new site → Import an existing project → GitHub → pick your repo.**
-4. Build settings: leave **Build command empty**, set **Publish directory** to `.` (a single dot).
-   The included `netlify.toml` already sets this, so you can just accept the defaults. Click **Deploy.**
-5. Your site goes live at a `*.netlify.app` URL within a minute.
+4. Build command: leave **empty**. Publish directory: `.` (a single dot). Click **Deploy.**
+5. The site goes live at a `*.netlify.app` address within a minute.
+6. **Now do the Admin Dashboard one time setup above** (Enable Identity + Git Gateway + invite yourself).
 
 ### Custom domain
-6. In Netlify: **Domain settings → Add a domain** → enter your domain → follow Netlify's DNS
-   instructions (either point your domain's nameservers to Netlify, or add the CNAME/A records
-   they show). Netlify provisions a free HTTPS certificate automatically.
+7. Netlify: **Domain settings → Add a domain**, enter your domain, follow the DNS steps.
+   Netlify gives you free HTTPS automatically.
 
 ### Every update after that
-7. Change a file and commit/push to GitHub (or edit directly on GitHub) — Netlify **auto-deploys**
-   the new version within a minute. No manual upload needed.
+8. Edit in the `/admin` dashboard (easiest), or change files on GitHub. Netlify auto deploys
+   within a minute.
 
 ---
 
-## Editing content
-All text is plain HTML — open any `.html` file and edit the words between the tags.
-Common edits:
-- **Board members:** in `about.html`, find the `board-grid` section; each person is a `member` block.
-- **Sponsor children:** in `sponsor.html`, each child/area is a `sponsor-card` button — edit the
-  `data-title`, `data-desc`, `data-how`, and the visible name/age. Update these to real cases.
-- **Donation amounts:** in `donate.html`, the `amt` buttons.
-- **Colors/fonts:** in `assets/style.css`, the `:root` block at the top holds every colour.
+## Stream Women (SWEA) summary
+Registered Community Based Organisation, Kamuli District, Reg. No. KDCD/1224/11123 (Dec 2024).
+Value addition arm doing crafts, detergent making, and book production. The page explains each
+product line (input to finished output), activities, the equipment you have, and the equipment
+and capital you need to scale, framed to attract partners and funders.
 
 ---
 
-*Built as a static site — fast, secure, free to host, and fully under your control.*
+*Built as a static site with a free content dashboard, fast, secure, and fully yours.*

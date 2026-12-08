@@ -1,0 +1,43 @@
+{
+  "products": [
+    {
+      "title": "Handmade crafts",
+      "tag": "Crafts",
+      "image": "/assets/img/photos/ufundi-baskets.jpg",
+      "description": "Baskets, mats, bags, and decor woven from local fibre and recycled material.",
+      "input": "palm leaf, sisal, banana fibre",
+      "output": "finished homeware and gift items"
+    },
+    {
+      "title": "Detergent making",
+      "tag": "Detergents",
+      "image": "/assets/img/women/gfx-detergents.svg",
+      "description": "Liquid soap, bar soap, and cleaning products made in small batches.",
+      "input": "base chemicals and packaging",
+      "output": "bottled and labelled cleaning products"
+    },
+    {
+      "title": "Book production",
+      "tag": "New, Books",
+      "image": "/assets/img/women/gfx-books.svg",
+      "description": "Exercise books and simple printed books, assembled and finished locally.",
+      "input": "paper, board, binding supplies",
+      "output": "finished exercise and printed books"
+    }
+  ],
+  "have": [
+    "Basic weaving tools and hand frames for crafts",
+    "Mixing drums and measuring containers for detergents",
+    "Hand tools for cutting, folding, and simple binding",
+    "A trained core team of women across the three lines",
+    "A small working space on Namwendwa Road, Kamuli"
+  ],
+  "need": [
+    "A liquid soap and detergent mixing machine for larger batches",
+    "A soap sealing and bottle labelling set for a professional finish",
+    "A manual book binding and paper cutting machine",
+    "Weaving tools and raw material stock in bulk",
+    "A storage and display space, and transport to markets",
+    "Working capital to buy inputs and hold finished stock"
+  ]
+}

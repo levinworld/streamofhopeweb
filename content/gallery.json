@@ -1,0 +1,64 @@
+{
+  "photos": [
+    {
+      "image": "/assets/img/photos/ufundi-graduate.jpg",
+      "caption": "Ufundi graduate",
+      "tall": true
+    },
+    {
+      "image": "/assets/img/photos/ufundi-weave-1.jpg",
+      "caption": "Weaving",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/gen-child-smile-1.jpg",
+      "caption": "Child",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/gen-child-smile-3.jpg",
+      "caption": "Child",
+      "tall": true
+    },
+    {
+      "image": "/assets/img/photos/ufundi-baskets.jpg",
+      "caption": "Baskets",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/ufundi-mats.jpg",
+      "caption": "Mats",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/gen-lab-1.jpg",
+      "caption": "Computer lab",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/gen-family-1.jpg",
+      "caption": "Family",
+      "tall": true
+    },
+    {
+      "image": "/assets/img/photos/ufundi-training-2.jpg",
+      "caption": "Training",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/gen-child-smile-2.jpg",
+      "caption": "Child",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/ufundi-making.jpg",
+      "caption": "Craft making",
+      "tall": false
+    },
+    {
+      "image": "/assets/img/photos/gen-boy-smile.jpg",
+      "caption": "Child",
+      "tall": false
+    }
+  ]
+}

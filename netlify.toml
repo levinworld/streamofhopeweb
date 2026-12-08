@@ -1,11 +1,18 @@
-# Netlify configuration for Stream of Hope Outreach Ministries
+# Netlify configuration, Stream of Hope Outreach Ministries
 [build]
   publish = "."
 
+# Long cache for static assets
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Content JSON should always be fresh so site edits show quickly
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*.html"
