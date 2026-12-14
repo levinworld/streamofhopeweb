@@ -126,6 +126,18 @@ That's it. Messages now arrive in your inbox automatically. Until you set it, th
 to opening WhatsApp or email, so nothing is lost.
 
 
+
+## What changed in this update
+- **Admin dashboard reworked.** Fixed the error that stopped sections loading (it came from numeric
+  fields; all values are now stored as text, which the site reads fine). Every collection now loads and
+  is fully editable: Site Settings, Social Links, Welcome Pop-up, Homepage (hero, stats, rotating areas),
+  Sponsor a Child, Board & Leadership, Stream Women, and Photo Gallery. The editor is pinned to a stable
+  version. If a section ever looks blank, refresh once.
+- **Expanding accordion** on the homepage: an auto-cycling panel that opens each area of our work with a
+  photo and description. Edit its panels under Homepage, "Rotating areas panel".
+- **Welcome pop-up** greets visitors once per visit with a donate / sponsor call to action. Turn it off or
+  edit its text, checklist, buttons, and image under Site Settings, "Welcome Pop-up".
+
 ## Important: after you redeploy, hard-refresh
 The CSS and JavaScript now load with a version tag so browsers fetch the newest version.
 If you ever still see an old look after updating, hard-refresh once (Ctrl+Shift+R, or Cmd+Shift+R on Mac).

@@ -277,7 +277,7 @@
     mio.observe(mapEl);
     setTimeout(function(){map.invalidateSize();},300);
   }
-})();
+
 
   /* ============ CMS-DRIVEN DYNAMIC SECTIONS ============
      These render from the JSON files you edit in /admin.
@@ -334,3 +334,102 @@
   function revealNew(root){
     root.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
   }
+
+  /* ===== Homepage hero text + accordion from home.json ===== */
+  var hasHomeHooks=document.querySelector('[data-cms-home]')||document.querySelector('[data-cms="areas"]');
+  if(hasHomeHooks){
+    loadJSON('content/home.json').then(function(d){
+      if(!d) return;
+      // hero text
+      document.querySelectorAll('[data-cms-home]').forEach(function(el){
+        var k=el.getAttribute('data-cms-home'); if(d[k]) el.textContent=d[k];
+      });
+      // accordion panels
+      var acc=document.querySelector('.accordion[data-cms="areas"]');
+      if(acc&&d.areas&&d.areas.length){
+        acc.innerHTML=d.areas.map(function(a,i){
+          return '<div class="acc-panel'+(i===0?' active':'')+'" data-i="'+i+'">'+
+            '<img src="'+esc(a.image)+'" alt="'+esc(a.title)+'">'+
+            '<span class="acc-num">'+(i+1)+'</span>'+
+            '<span class="acc-label">'+esc(a.title)+'</span>'+
+            '<div class="acc-body"><h3>'+esc(a.title)+'</h3><p>'+esc(a.text)+'</p>'+
+            '<a href="programs.html" class="btn btn-ochre">Learn more</a></div></div>';
+        }).join('');
+        initAccordion(acc);
+      }
+    });
+  }
+  function initAccordion(acc){
+    var panels=[].slice.call(acc.querySelectorAll('.acc-panel'));
+    if(!panels.length) return;
+    var cur=0, timer, paused=false;
+    function go(n){
+      panels[cur].classList.remove('active');
+      cur=(n+panels.length)%panels.length;
+      panels[cur].classList.add('active');
+    }
+    function start(){timer=setInterval(function(){if(!paused)go(cur+1);},3800);}
+    panels.forEach(function(p,i){
+      p.addEventListener('mouseenter',function(){go(i);paused=true;});
+      p.addEventListener('mouseleave',function(){paused=false;});
+      p.addEventListener('click',function(){go(i);});
+    });
+    start();
+  }
+
+  /* ===== Welcome pop-up ===== */
+  (function(){
+    // show once per browser session
+    try{ if(sessionStorage.getItem('soh_popup_seen')) return; }catch(e){}
+    loadJSON('content/popup.json').then(function(p){
+      if(!p||p.enabled===false) return;
+      var ov=document.createElement('div');
+      ov.className='soh-popup';
+      var pts=(p.points||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+      var img=p.image?'<div class="pp-media" style="background-image:url(\''+esc(p.image)+'\')"></div>':'';
+      var btn2=p.secondaryLabel?'<a href="'+esc(p.secondaryLink||'#')+'" class="btn btn-outline-white">'+esc(p.secondaryLabel)+'</a>':'';
+      ov.innerHTML=
+        '<div class="pp-back"></div>'+
+        '<div class="pp-card" role="dialog" aria-modal="true">'+
+          '<button class="pp-close" aria-label="Close">×</button>'+
+          '<div class="pp-left">'+
+            '<span class="eyebrow">'+esc(p.eyebrow||'')+'</span>'+
+            '<h2>'+esc(p.heading||'')+'</h2>'+
+            '<p>'+esc(p.text||'')+'</p>'+
+            (pts?'<ul class="pp-points">'+pts+'</ul>':'')+
+            '<div class="pp-actions"><a href="'+esc(p.primaryLink||'#')+'" class="btn btn-ochre btn-lg">'+esc(p.primaryLabel||'Donate')+'</a>'+btn2+'</div>'+
+          '</div>'+img+
+        '</div>';
+      document.body.appendChild(ov);
+      requestAnimationFrame(function(){ov.classList.add('open');});
+      function close(){ov.classList.remove('open');try{sessionStorage.setItem('soh_popup_seen','1');}catch(e){}setTimeout(function(){ov.remove();},400);}
+      ov.querySelector('.pp-close').addEventListener('click',close);
+      ov.querySelector('.pp-back').addEventListener('click',close);
+      ov.querySelectorAll('.pp-actions a').forEach(function(a){a.addEventListener('click',close);});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    });
+  })();
+
+
+  /* ===== Stream Women from JSON ===== */
+  if(document.querySelector('[data-cms^="sw-"]')){
+    loadJSON('content/stream-women.json').then(function(d){
+      if(!d) return;
+      var grid=document.querySelector('[data-cms="sw-products"]');
+      if(grid&&d.products&&d.products.length){
+        grid.innerHTML=d.products.map(function(p,i){
+          return '<article class="card reveal'+(i%3?' d'+(i%3):'')+'">'+
+            '<div class="card-media"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'"><span class="tag">'+esc(p.tag)+'</span></div>'+
+            '<div class="card-body"><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+
+            '<p style="font-size:.95rem"><strong>Input:</strong> '+esc(p.input)+'. <strong>Output:</strong> '+esc(p.output)+'.</p></div></article>';
+        }).join('');
+        revealNew(grid);
+      }
+      var have=document.querySelector('[data-cms="sw-have"]');
+      if(have&&d.have) have.innerHTML=d.have.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+      var need=document.querySelector('[data-cms="sw-need"]');
+      if(need&&d.need) need.innerHTML=d.need.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+    });
+  }
+
+})();

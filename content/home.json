@@ -30,5 +30,27 @@
       "number": "1",
       "label": "Community SACCO"
     }
+  ],
+  "areas": [
+    {
+      "title": "Education",
+      "text": "Scholastic materials, uniforms, fees, and mentorship so children stay in school.",
+      "image": "/assets/img/splash/splash-children-joy.jpg"
+    },
+    {
+      "title": "Healthcare",
+      "text": "Community medical camps and follow-up care that keep families safe and well.",
+      "image": "/assets/img/splash/splash-community.jpg"
+    },
+    {
+      "title": "Skills & Women",
+      "text": "The Ufundi skills program and Stream Women turning skill into income.",
+      "image": "/assets/img/photos/ufundi-graduate.jpg"
+    },
+    {
+      "title": "SACCO",
+      "text": "A community savings and credit cooperative bettering vulnerable homesteads.",
+      "image": "/assets/img/splash/splash-woman-craft.jpg"
+    }
   ]
 }
