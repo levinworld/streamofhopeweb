@@ -4,10 +4,13 @@ backend:
   branch: main
   base_url: https://api.netlify.com
 
-media_folder: "assets/img/uploads"
-public_folder: "assets/img/uploads"
+# Point the media library at the whole images folder so every existing
+# photo shows as a thumbnail (not just a path) and new uploads land here.
+media_folder: "assets/img"
+public_folder: "/assets/img"
 
 site_url: https://streamofhopeug.org
+show_preview_links: true
 display_url: https://streamofhopeug.org
 logo_url: /assets/img/logo-badge-160.png
 
@@ -63,6 +66,7 @@ collections:
           - name: points
             label: "Checklist points"
             widget: list
+            collapsed: true
             field: { name: point, label: "Point", widget: string }
           - { name: primaryLabel, label: "Main button text", widget: string }
           - { name: primaryLink, label: "Main button link", widget: string }
@@ -86,12 +90,14 @@ collections:
           - name: slides
             label: "Background slideshow images"
             widget: list
+            collapsed: true
             summary: "{{fields.image}}"
             fields:
               - { name: image, label: "Image", widget: image }
           - name: stats
             label: "Impact numbers"
             widget: list
+            collapsed: true
             summary: "{{fields.number}} - {{fields.label}}"
             fields:
               - { name: number, label: "Number (e.g. 500+)", widget: string }
@@ -99,6 +105,7 @@ collections:
           - name: areas
             label: "Rotating areas panel"
             widget: list
+            collapsed: true
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: "Area title", widget: string }
@@ -119,6 +126,7 @@ collections:
             label: "Children"
             label_singular: "Child"
             widget: list
+            collapsed: true
             summary: "{{fields.name}} ({{fields.age}}) - {{fields.location}}"
             fields:
               - { name: name, label: "Child's name", widget: string }
@@ -144,6 +152,7 @@ collections:
             label: "Members"
             label_singular: "Member"
             widget: list
+            collapsed: true
             summary: "{{fields.name}} - {{fields.role}}"
             fields:
               - { name: name, label: "Full name", widget: string }
@@ -164,6 +173,7 @@ collections:
             label: "Product lines"
             label_singular: "Product line"
             widget: list
+            collapsed: true
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: "Product name", widget: string }
@@ -175,10 +185,12 @@ collections:
           - name: have
             label: "Equipment we have"
             widget: list
+            collapsed: true
             field: { name: item, label: "Item", widget: string }
           - name: need
             label: "Equipment we need to scale"
             widget: list
+            collapsed: true
             field: { name: item, label: "Item", widget: string }
 
   # ====================== PHOTO GALLERY ======================
@@ -195,6 +207,7 @@ collections:
             label: "Photos"
             label_singular: "Photo"
             widget: list
+            collapsed: true
             summary: "{{fields.caption}}"
             fields:
               - { name: image, label: "Photo", widget: image }
