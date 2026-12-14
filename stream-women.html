@@ -195,5 +195,9 @@
   </div>
 </footer>
 <script src="assets/app.js?v=1797186177"></script>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>if(window.netlifyIdentity){window.netlifyIdentity.on("init",function(user){if(!user){window.netlifyIdentity.on("login",function(){document.location.href="/admin/";});}});}
+// Forward recovery/invite tokens that land on a normal page to the admin.
+(function(){var h=location.hash||"";if(/(recovery_token|invite_token|confirmation_token)=/.test(h)&&location.pathname.indexOf("/admin")===-1){location.href="/admin/"+h;}})();</script>
 </body>
 </html>
