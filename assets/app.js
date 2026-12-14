@@ -432,4 +432,16 @@
     });
   }
 
+
+  /* ===== Page hero headings from pages.json ===== */
+  if(document.querySelector('[data-cms-page]')){
+    loadJSON('content/pages.json').then(function(d){
+      if(!d) return;
+      document.querySelectorAll('[data-cms-page]').forEach(function(el){
+        var ref=el.getAttribute('data-cms-page').split('.');
+        var page=d[ref[0]]; if(page&&page[ref[1]]) el.textContent=page[ref[1]];
+      });
+    });
+  }
+
 })();

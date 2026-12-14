@@ -9,10 +9,12 @@
 <body>
 <!-- Netlify Identity (login) -->
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-<!-- Decap CMS (pinned to a stable version) -->
-<script src="https://unpkg.com/decap-cms@3.8.4/dist/decap-cms.js"></script>
+<!-- Sveltia CMS: a modern, cleaner replacement for Decap.
+     It reads the same config.yml and content files, uses the same
+     Netlify Identity / Git Gateway login, and needs no database. -->
+<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
 <script>
-  // Redirect to the editor after email-confirmation / invite login.
+  // Forward invite/recovery tokens and redirect to the editor after login.
   if (window.netlifyIdentity) {
     window.netlifyIdentity.on('init', function (user) {
       if (!user) {

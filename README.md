@@ -127,6 +127,23 @@ to opening WhatsApp or email, so nothing is lost.
 
 
 
+
+## Editing your site: a cleaner editor (Sveltia)
+The admin now uses **Sveltia CMS** instead of Decap. It is a modern, cleaner editor that reads the
+exact same content files and uses the same Netlify Identity / Git Gateway login you already set up.
+Nothing about your hosting changes, there is no database, and there is no extra cost. You open
+/admin exactly as before and log in the same way; the interface is simply much nicer, with real
+image thumbnails, a proper media library, smooth drag to reorder, and search.
+
+### What you can now edit
+Site Settings, Social Links, Welcome Pop-up, Homepage (hero, stats, rotating areas), Sponsor a Child,
+Board & Leadership, Stream Women, Photo Gallery, and now **Page Headings** too, the eyebrow, heading,
+and intro paragraph at the top of every page (About, Programs, SACCO, Stories, Donate, Contact,
+Sponsor, Gallery).
+
+If the editor ever looks empty after login, confirm Git Gateway is enabled under Netlify to Identity
+to Services, then hard refresh (Ctrl+Shift+R).
+
 ## What changed in this update
 - **Admin dashboard reworked.** Fixed the error that stopped sections loading (it came from numeric
   fields; all values are now stored as text, which the site reads fine). Every collection now loads and

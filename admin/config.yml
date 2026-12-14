@@ -198,3 +198,70 @@ collections:
               - { name: image, label: "Photo", widget: image }
               - { name: caption, label: "Caption / alt text", widget: string, required: false }
               - { name: tall, label: "Tall (feature) image?", widget: boolean, default: false }
+
+  # ====================== PAGE HEADINGS ======================
+  - name: pages
+    label: "Page Headings"
+    delete: false
+    files:
+      - name: pages
+        label: "All page top banners"
+        file: "content/pages.json"
+        description: "The eyebrow, heading, and intro paragraph at the top of each page."
+        fields:
+          - label: "About page"
+            name: about
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
+          - label: "Programs page"
+            name: programs
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
+          - label: "SACCO page"
+            name: sacco
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
+          - label: "Stories page"
+            name: stories
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
+          - label: "Donate page"
+            name: donate
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
+          - label: "Contact page"
+            name: contact
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
+          - label: "Sponsor page"
+            name: sponsor
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
+          - label: "Gallery page"
+            name: gallery
+            widget: object
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: heading, label: "Heading", widget: string }
+              - { name: subheading, label: "Intro paragraph", widget: text }
