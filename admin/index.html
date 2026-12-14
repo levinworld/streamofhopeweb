@@ -5,38 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stream of Hope — Content Manager</title>
 <link rel="icon" href="../assets/img/favicon-32.png">
-<style>
-  /* Friendly loading state while the editor boots */
-  #boot{font-family:system-ui,sans-serif;max-width:520px;margin:18vh auto;text-align:center;color:#20386b;padding:0 20px}
-  #boot img{height:64px;margin-bottom:16px}
-  #boot h1{font-size:1.2rem;margin:.4rem 0}
-  #boot p{color:#647089;font-size:.95rem}
-  .spin{width:34px;height:34px;border:3px solid #dbe3f0;border-top-color:#f2a63b;border-radius:50%;margin:18px auto;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-</style>
 </head>
 <body>
-<div id="boot">
-  <img src="../assets/img/logo-badge-160.png" alt="Stream of Hope">
-  <h1>Content Manager</h1>
-  <div class="spin"></div>
-  <p>Loading the editor… If this screen stays more than a few seconds, refresh the page.</p>
-</div>
-
 <!-- Netlify Identity (login) -->
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <!-- Decap CMS (pinned to a stable version) -->
 <script src="https://unpkg.com/decap-cms@3.8.4/dist/decap-cms.js"></script>
 <script>
-  // Remove the boot screen once the CMS mounts.
-  if (window.CMS) {
-    window.CMS.registerEventListener({ name: 'load', handler: function(){ var b=document.getElementById('boot'); if(b) b.remove(); } });
-  }
   // Redirect to the editor after email-confirmation / invite login.
   if (window.netlifyIdentity) {
-    window.netlifyIdentity.on('init', function(user){
+    window.netlifyIdentity.on('init', function (user) {
       if (!user) {
-        window.netlifyIdentity.on('login', function(){ document.location.href = '/admin/'; });
+        window.netlifyIdentity.on('login', function () {
+          document.location.href = '/admin/';
+        });
       }
     });
   }
